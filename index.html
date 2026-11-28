@@ -1,11 +1,12 @@
+```html
 <!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
+<html lang="id">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MI Muhammadiyah 03 Wonoasri — Islami • Berprestasi • Berakhlak Mulia</title>
+  <title>MI MUHAMMADIYAH 03 WONOASRI — Website Resmi &amp; PPDB Online</title>
 
-  <!-- Tipografi Google Fonts: Plus Jakarta Sans, Inter, dan Caveat -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -19,28 +20,25 @@
     tailwind.config = {
       theme: {
         extend: {
-          fontFamily: {
-            sans: ["Inter", "sans-serif"],
-            display: ["Plus Jakarta Sans", "sans-serif"],
-            script: ["Caveat", "cursive"],
-          },
           colors: {
             brand: {
               navy: "#0B2559",
               royal: "#1652D8",
-              sky: "#2E7CF6",
-              ice: "#EDF4FF",
-              gold: "#F59E0B",
-              emerald: "#10B981",
-              purple: "#7C3AED",
-            },
+              sky: "#3B82F6",
+              ice: "#F3F7FD"
+            }
+          },
+          fontFamily: {
+            display: ["Plus Jakarta Sans", "sans-serif"],
+            sans: ["Inter", "sans-serif"],
+            script: ["Caveat", "cursive"]
           },
           boxShadow: {
-            soft: "0 10px 30px -10px rgba(15, 23, 42, 0.1)",
-            card: "0 6px 20px -6px rgba(22, 82, 216, 0.12)",
-          },
-        },
-      },
+            soft: "0 10px 30px -10px rgba(15, 23, 42, 0.08)",
+            card: "0 8px 24px -6px rgba(22, 82, 216, 0.16)"
+          }
+        }
+      }
     };
   </script>
 
@@ -198,7 +196,7 @@
         <div class="mt-4 flex flex-col gap-1 text-sm font-semibold text-slate-700">
           <a href="#beranda" onclick="window.toggleMobileDrawer(false)" class="px-3 py-2.5 rounded-xl hover:bg-blue-50 hover:text-brand-royal">Beranda</a>
           <a href="#profil" onclick="window.toggleMobileDrawer(false)" class="px-3 py-2.5 rounded-xl hover:bg-blue-50 hover:text-brand-royal">Profil &amp; Visi Misi</a>
-          <a href="#berita-pengumuman" onclick="window.toggleMobileDrawer(false)" class="px-3 py-2.5 rounded-xl hover:bg-blue-50 hover:text-brand-royal">Berita &amp; Pengumuman</a>
+          <a href="#berita-pengumuman" onclick="window.toggleMobileDrawer(false)" class="px-3 py-2.5 rounded-xl hover:bg-blue-50 hover:text-brand-royal">Berita &amp; Info</a>
           <a href="#agenda" onclick="window.toggleMobileDrawer(false)" class="px-3 py-2.5 rounded-xl hover:bg-blue-50 hover:text-brand-royal">Agenda Kegiatan</a>
           <a href="#guru" onclick="window.toggleMobileDrawer(false)" class="px-3 py-2.5 rounded-xl hover:bg-blue-50 hover:text-brand-royal">Guru &amp; Tenaga Pendidik</a>
           <a href="#galeri" onclick="window.toggleMobileDrawer(false)" class="px-3 py-2.5 rounded-xl hover:bg-blue-50 hover:text-brand-royal">Galeri Kegiatan</a>
@@ -1025,7 +1023,25 @@
 
       <!-- Panel 5: Pendaftar PPDB -->
       <div id="admin-panel-ppdb" class="admin-panel hidden space-y-3">
-        <h4 class="font-display font-bold text-sm text-brand-navy">Daftar Calon Peserta Didik Baru</h4>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h4 class="font-display font-bold text-sm text-brand-navy">Daftar Calon Peserta Didik Baru</h4>
+          <div class="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onclick="window.downloadPpdbCsv()"
+              class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition"
+            >
+              Unduh Data PPDB (CSV)
+            </button>
+            <button
+              type="button"
+              onclick="window.downloadPpdbRekapHtml()"
+              class="px-3.5 py-2 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition"
+            >
+              Unduh Rekap + QR Code
+            </button>
+          </div>
+        </div>
         <div id="admin-ppdb-list" class="overflow-x-auto border border-slate-200 rounded-xl">
           <p class="text-sm text-slate-400 p-6 text-center">Belum ada data pendaftar PPDB.</p>
         </div>
@@ -1152,7 +1168,6 @@
       getFirestore,
       collection,
       doc,
-      getDoc,
       setDoc,
       addDoc,
       updateDoc,
@@ -1434,49 +1449,340 @@
       if (targetPanel) targetPanel.classList.remove("hidden");
     };
 
-    // Hasilkan gambar Barcode Code-128 & kartu unduhan untuk pendaftar PPDB
-    function generateRegistrationBarcodeDataUrl(regNumber, studentName) {
-      const code128Patterns = [
-        "212222","222122","222221","121223","121322","131222","122213","122312","132212","221213",
-        "221312","231212","112232","122132","122231","113222","123122","123221","223211","221132",
-        "221231","213212","223112","312131","311222","321122","321221","312212","322112","322211",
-        "212123","212321","232121","111323","131123","131321","112313","132113","132311","211313",
-        "231113","231311","112133","112331","132131","113123","113321","133121","313121","211331",
-        "231131","213113","213311","213131","311123","311321","331121","312113","312311","332111",
-        "314111","221411","431111","111224","111422","121124","121421","141122","141221","112214",
-        "112412","122114","122411","142112","142211","241211","221114","413111","241112","134111",
-        "111242","121142","121241","114212","124112","124211","411212","421112","421211","212141",
-        "214121","412121","111143","111341","131141","114113","114311","411113","411311","113141",
-        "114131","311141","411131","211412","211214","211412","2331112"
+    // Payload teks data pendaftar untuk disandikan ke dalam QR Code
+    function buildPpdbQrPayload(record = {}) {
+      return [
+        "PPDB MI MUHAMMADIYAH 03 WONOASRI",
+        `No. Reg: ${record.regNumber || "-"}`,
+        `Nama: ${record.studentName || "-"}`,
+        `NIK: ${record.nik || "-"}`,
+        `JK: ${record.gender || "-"}`,
+        `Ortu/Wali: ${record.parentName || "-"}`,
+        `HP/WA: ${record.phone || "-"}`,
+        `Asal Sekolah: ${record.previousSchool || "-"}`,
+        `Alamat: ${record.address || "-"}`,
+        `Status: ${(record.status || "pending").toUpperCase()}`
+      ].join("\n");
+    }
+
+    // Pembuat matriks QR Code (Model 2, ECC Level L, versi 1-10)
+    function createQrMatrix(text) {
+      const dataBytes = Array.from(new TextEncoder().encode(String(text || "")));
+
+      const capacities = [
+        null,
+        { version: 1, totalCodewords: 26, ecCodewords: 7, dataCodewords: 19 },
+        { version: 2, totalCodewords: 44, ecCodewords: 10, dataCodewords: 34 },
+        { version: 3, totalCodewords: 70, ecCodewords: 15, dataCodewords: 55 },
+        { version: 4, totalCodewords: 100, ecCodewords: 20, dataCodewords: 80 },
+        { version: 5, totalCodewords: 134, ecCodewords: 26, dataCodewords: 108 },
+        { version: 6, totalCodewords: 172, ecCodewords: 18, dataCodewords: 136 },
+        { version: 7, totalCodewords: 196, ecCodewords: 20, dataCodewords: 156 },
+        { version: 8, totalCodewords: 242, ecCodewords: 24, dataCodewords: 194 },
+        { version: 9, totalCodewords: 292, ecCodewords: 30, dataCodewords: 232 },
+        { version: 10, totalCodewords: 346, ecCodewords: 18, dataCodewords: 278 }
       ];
 
-      const cleanText = String(regNumber || "PPDB-MIM03").toUpperCase().replace(/[^ -~]/g, "");
-      const startCodeB = 104;
-      const stopCode = 106;
-      const codes = [startCodeB];
-      let checksum = startCodeB;
-
-      for (let i = 0; i < cleanText.length; i++) {
-        const val = Math.max(0, Math.min(94, cleanText.charCodeAt(i) - 32));
-        codes.push(val);
-        checksum += val * (i + 1);
+      function maxByteLength(version) {
+        const cap = capacities[version];
+        const headerBits = version < 10 ? 12 : 20;
+        return Math.floor((cap.dataCodewords * 8 - headerBits) / 8);
       }
-      codes.push(checksum % 103);
-      codes.push(stopCode);
 
-      let bitStream = "";
-      codes.forEach((codeIdx) => {
-        const pattern = code128Patterns[codeIdx] || code128Patterns[0];
-        for (let i = 0; i < pattern.length; i++) {
-          const width = parseInt(pattern[i], 10);
-          const bit = i % 2 === 0 ? "1" : "0";
-          bitStream += bit.repeat(width);
+      let chosenVersion = 0;
+      for (let v = 1; v <= 10; v++) {
+        if (dataBytes.length <= maxByteLength(v)) {
+          chosenVersion = v;
+          break;
+        }
+      }
+      if (!chosenVersion) {
+        chosenVersion = 10;
+      }
+
+      const cap = capacities[chosenVersion];
+      const maxBytes = maxByteLength(chosenVersion);
+      const trimmedBytes = dataBytes.slice(0, maxBytes);
+
+      const bits = [];
+      function pushBits(value, length) {
+        for (let i = length - 1; i >= 0; i--) {
+          bits.push((value >>> i) & 1);
+        }
+      }
+
+      pushBits(0b0100, 4);
+      const countBitsLen = chosenVersion < 10 ? 8 : 16;
+      pushBits(trimmedBytes.length, countBitsLen);
+      trimmedBytes.forEach((b) => pushBits(b, 8));
+
+      const totalDataBits = cap.dataCodewords * 8;
+      const terminatorLen = Math.min(4, totalDataBits - bits.length);
+      pushBits(0, terminatorLen);
+
+      while (bits.length % 8 !== 0) {
+        bits.push(0);
+      }
+
+      const dataCodewords = [];
+      for (let i = 0; i < bits.length; i += 8) {
+        let byteVal = 0;
+        for (let j = 0; j < 8; j++) {
+          byteVal = (byteVal << 1) | bits[i + j];
+        }
+        dataCodewords.push(byteVal);
+      }
+
+      const padBytes = [0xec, 0x11];
+      let padIdx = 0;
+      while (dataCodewords.length < cap.dataCodewords) {
+        dataCodewords.push(padBytes[padIdx % 2]);
+        padIdx++;
+      }
+
+      const gfExp = new Array(512);
+      const gfLog = new Array(256);
+      let x = 1;
+      for (let i = 0; i < 255; i++) {
+        gfExp[i] = x;
+        gfLog[x] = i;
+        x <<= 1;
+        if (x & 0x100) x ^= 0x11d;
+      }
+      for (let i = 255; i < 512; i++) {
+        gfExp[i] = gfExp[i - 255];
+      }
+
+      function gfMul(a, b) {
+        if (a === 0 || b === 0) return 0;
+        return gfExp[(gfLog[a] + gfLog[b]) % 255];
+      }
+
+      function polyMul(p, q) {
+        const res = new Array(p.length + q.length - 1).fill(0);
+        for (let i = 0; i < p.length; i++) {
+          for (let j = 0; j < q.length; j++) {
+            res[i + j] ^= gfMul(p[i], q[j]);
+          }
+        }
+        return res;
+      }
+
+      function generatorPoly(degree) {
+        let poly = [1];
+        for (let i = 0; i < degree; i++) {
+          poly = polyMul(poly, [1, gfExp[i]]);
+        }
+        return poly;
+      }
+
+      function calcEcCodewords(msg, ecLen) {
+        const gen = generatorPoly(ecLen);
+        const rem = new Array(ecLen).fill(0);
+        for (let i = 0; i < msg.length; i++) {
+          const factor = msg[i] ^ rem[0];
+          rem.shift();
+          rem.push(0);
+          for (let j = 0; j < ecLen; j++) {
+            rem[j] ^= gfMul(gen[j + 1], factor);
+          }
+        }
+        return rem;
+      }
+
+      const blocks = [];
+      if (chosenVersion <= 4) {
+        blocks.push({
+          data: dataCodewords,
+          ec: calcEcCodewords(dataCodewords, cap.ecCodewords)
+        });
+      } else {
+        const blockConfigs = {
+          5: [1, 108, 26],
+          6: [2, 68, 18],
+          7: [2, 78, 20],
+          8: [2, 97, 24],
+          9: [4, 58, 30],
+          10: [4, 69, 18]
+        };
+        const [numBlocks, perBlockData, perBlockEc] = blockConfigs[chosenVersion];
+        let offset = 0;
+        for (let b = 0; b < numBlocks; b++) {
+          const extra = b >= numBlocks - (dataCodewords.length % numBlocks) ? 1 : 0;
+          const len = perBlockData + extra;
+          const slice = dataCodewords.slice(offset, offset + len);
+          offset += len;
+          blocks.push({
+            data: slice,
+            ec: calcEcCodewords(slice, perBlockEc)
+          });
+        }
+      }
+
+      const interleaved = [];
+      const maxDataLen = Math.max(...blocks.map((b) => b.data.length));
+      for (let i = 0; i < maxDataLen; i++) {
+        blocks.forEach((b) => {
+          if (i < b.data.length) interleaved.push(b.data[i]);
+        });
+      }
+      const maxEcLen = Math.max(...blocks.map((b) => b.ec.length));
+      for (let i = 0; i < maxEcLen; i++) {
+        blocks.forEach((b) => {
+          if (i < b.ec.length) interleaved.push(b.ec[i]);
+        });
+      }
+
+      const size = chosenVersion * 4 + 17;
+      const matrix = Array.from({ length: size }, () => Array(size).fill(null));
+      const reserved = Array.from({ length: size }, () => Array(size).fill(false));
+
+      function placeFinder(r0, c0) {
+        for (let r = -1; r <= 7; r++) {
+          for (let c = -1; c <= 7; c++) {
+            const rr = r0 + r;
+            const cc = c0 + c;
+            if (rr < 0 || rr >= size || cc < 0 || cc >= size) continue;
+            const onBorder = r === -1 || r === 7 || c === -1 || c === 7;
+            const inOuter = r === 0 || r === 6 || c === 0 || c === 6;
+            const inCenter = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+            matrix[rr][cc] = !onBorder && (inOuter || inCenter) ? 1 : 0;
+            reserved[rr][cc] = true;
+          }
+        }
+      }
+
+      placeFinder(0, 0);
+      placeFinder(0, size - 7);
+      placeFinder(size - 7, 0);
+
+      for (let i = 8; i < size - 8; i++) {
+        const val = i % 2 === 0 ? 1 : 0;
+        if (!reserved[6][i]) {
+          matrix[6][i] = val;
+          reserved[6][i] = true;
+        }
+        if (!reserved[i][6]) {
+          matrix[i][6] = val;
+          reserved[i][6] = true;
+        }
+      }
+
+      if (chosenVersion >= 2) {
+        const alignCenters = {
+          2: [6, 18],
+          3: [6, 22],
+          4: [6, 26],
+          5: [6, 30],
+          6: [6, 34],
+          7: [6, 22, 38],
+          8: [6, 24, 42],
+          9: [6, 26, 46],
+          10: [6, 28, 50]
+        }[chosenVersion] || [];
+
+        for (let rIdx = 0; rIdx < alignCenters.length; rIdx++) {
+          for (let cIdx = 0; cIdx < alignCenters.length; cIdx++) {
+            const cr = alignCenters[rIdx];
+            const cc = alignCenters[cIdx];
+            const overlapsFinder =
+              (cr <= 8 && cc <= 8) ||
+              (cr <= 8 && cc >= size - 9) ||
+              (cr >= size - 9 && cc <= 8);
+            if (overlapsFinder) continue;
+            for (let dr = -2; dr <= 2; dr++) {
+              for (let dc = -2; dc <= 2; dc++) {
+                const dist = Math.max(Math.abs(dr), Math.abs(dc));
+                matrix[cr + dr][cc + dc] = dist === 2 || dist === 0 ? 1 : 0;
+                reserved[cr + dr][cc + dc] = true;
+              }
+            }
+          }
+        }
+      }
+
+      matrix[size - 8][8] = 1;
+      reserved[size - 8][8] = true;
+
+      for (let i = 0; i < 9; i++) {
+        if (i < size) {
+          reserved[8][i] = true;
+          reserved[i][8] = true;
+        }
+        if (size - 1 - i >= 0) {
+          reserved[8][size - 1 - i] = true;
+          reserved[size - 1 - i][8] = true;
+        }
+      }
+
+      const bitStream = [];
+      interleaved.forEach((cw) => {
+        for (let b = 7; b >= 0; b--) {
+          bitStream.push((cw >>> b) & 1);
         }
       });
 
+      let bitPtr = 0;
+      let upward = true;
+      for (let col = size - 1; col >= 1; col -= 2) {
+        if (col === 6) col--;
+        for (let step = 0; step < size; step++) {
+          const row = upward ? size - 1 - step : step;
+          for (let cOffset = 0; cOffset < 2; cOffset++) {
+            const c = col - cOffset;
+            if (!reserved[row][c]) {
+              let bit = bitPtr < bitStream.length ? bitStream[bitPtr++] : 0;
+              if ((row + c) % 2 === 0) {
+                bit ^= 1;
+              }
+              matrix[row][c] = bit;
+            }
+          }
+        }
+        upward = !upward;
+      }
+
+      const formatBits = [1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0];
+      const topLeftCoords = [
+        [0, 8], [1, 8], [2, 8], [3, 8], [4, 8], [5, 8], [7, 8], [8, 8],
+        [8, 7], [8, 5], [8, 4], [8, 3], [8, 2], [8, 1], [8, 0]
+      ];
+      for (let i = 0; i < 15; i++) {
+        const [r, c] = topLeftCoords[i];
+        matrix[r][c] = formatBits[i];
+      }
+      for (let i = 0; i < 8; i++) {
+        matrix[size - 1 - i][8] = formatBits[i];
+      }
+      for (let i = 0; i < 7; i++) {
+        matrix[8][size - 7 + i] = formatBits[8 + i];
+      }
+
+      return matrix;
+    }
+
+    function generateRegistrationQrDataUrl(recordOrRegNumber, studentName = "") {
+      const payload =
+        typeof recordOrRegNumber === "object" && recordOrRegNumber !== null
+          ? buildPpdbQrPayload(recordOrRegNumber)
+          : buildPpdbQrPayload({ regNumber: recordOrRegNumber, studentName });
+
+      const regLabel =
+        typeof recordOrRegNumber === "object" && recordOrRegNumber !== null
+          ? recordOrRegNumber.regNumber || "PPDB-MIM03"
+          : recordOrRegNumber || "PPDB-MIM03";
+
+      const nameLabel =
+        typeof recordOrRegNumber === "object" && recordOrRegNumber !== null
+          ? recordOrRegNumber.studentName || ""
+          : studentName || "";
+
+      const matrix = createQrMatrix(payload);
+      const count = matrix.length;
+
       const canvas = document.createElement("canvas");
-      const width = 560;
-      const height = 220;
+      const width = 460;
+      const height = 520;
       canvas.width = width;
       canvas.height = height;
       const ctx = canvas.getContext("2d");
@@ -1489,34 +1795,47 @@
       ctx.strokeRect(8, 8, width - 16, height - 16);
 
       ctx.fillStyle = "#0b2559";
-      ctx.font = "bold 15px sans-serif";
+      ctx.font = "bold 14px sans-serif";
       ctx.textAlign = "center";
-      ctx.fillText("BUKTI PENDAFTARAN PPDB — MI MUHAMMADIYAH 03 WONOASRI", width / 2, 34);
+      ctx.fillText("QR CODE PENDAFTAR PPDB", width / 2, 34);
 
-      const quietZone = 28;
-      const barAreaWidth = width - quietZone * 2;
-      const moduleWidth = barAreaWidth / Math.max(1, bitStream.length);
-      const barTop = 50;
-      const barHeight = 96;
+      ctx.fillStyle = "#475569";
+      ctx.font = "600 12px sans-serif";
+      ctx.fillText("MI MUHAMMADIYAH 03 WONOASRI", width / 2, 53);
+
+      const qrBoxSize = 330;
+      const quietModules = 2;
+      const moduleSize = qrBoxSize / (count + quietModules * 2);
+      const qrLeft = Math.round((width - qrBoxSize) / 2);
+      const qrTop = 68;
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(qrLeft, qrTop, qrBoxSize, qrBoxSize);
 
       ctx.fillStyle = "#0f172a";
-      let x = quietZone;
-      for (let i = 0; i < bitStream.length; i++) {
-        if (bitStream[i] === "1") {
-          ctx.fillRect(x, barTop, Math.ceil(moduleWidth), barHeight);
+      for (let r = 0; r < count; r++) {
+        for (let c = 0; c < count; c++) {
+          if (matrix[r][c] === 1) {
+            const x = qrLeft + (c + quietModules) * moduleSize;
+            const y = qrTop + (r + quietModules) * moduleSize;
+            ctx.fillRect(x, y, Math.ceil(moduleSize), Math.ceil(moduleSize));
+          }
         }
-        x += moduleWidth;
       }
 
       ctx.fillStyle = "#0f172a";
-      ctx.font = "bold 18px monospace";
-      ctx.fillText(cleanText, width / 2, 172);
+      ctx.font = "bold 16px monospace";
+      ctx.fillText(String(regLabel), width / 2, 428);
 
-      if (studentName) {
-        ctx.fillStyle = "#475569";
-        ctx.font = "600 13px sans-serif";
-        ctx.fillText(`Calon Siswa: ${studentName}`, width / 2, 196);
+      if (nameLabel) {
+        ctx.fillStyle = "#334155";
+        ctx.font = "bold 14px sans-serif";
+        ctx.fillText(String(nameLabel), width / 2, 452);
       }
+
+      ctx.fillStyle = "#64748b";
+      ctx.font = "11px sans-serif";
+      ctx.fillText("Scan QR untuk melihat data lengkap pendaftar", width / 2, 476);
 
       return canvas.toDataURL("image/png");
     }
@@ -1524,16 +1843,140 @@
     window.downloadRegistrationBarcode = function (regNumber) {
       const imgEl = document.getElementById("ppdb-barcode-img");
       if (!imgEl || !imgEl.src) {
-        showToast("Barcode belum tersedia untuk diunduh.", "error");
+        showToast("QR Code belum tersedia untuk diunduh.", "error");
         return;
       }
       const link = document.createElement("a");
       link.href = imgEl.src;
-      link.download = `Barcode-${regNumber || "PPDB-MIM03"}.png`;
+      link.download = `QRCode-PPDB-${regNumber || "PPDB-MIM03"}.png`;
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
-      showToast("Barcode pendaftaran berhasil diunduh.", "success");
+      showToast("QR Code pendaftaran berhasil diunduh.", "success");
+    };
+
+    function escapeCsvCell(value) {
+      const str = String(value ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    // Unduh seluruh data pendaftar PPDB oleh Admin dalam format CSV
+    window.downloadPpdbCsv = function () {
+      if (!ensureAdminAuthorized()) return;
+      if (!state.ppdb.length) {
+        showToast("Belum ada data pendaftar PPDB untuk diunduh.", "error");
+        return;
+      }
+
+      const headers = [
+        "No. Registrasi",
+        "Nama Calon Siswa",
+        "NIK",
+        "Jenis Kelamin",
+        "Nama Orang Tua / Wali",
+        "No. HP / WA",
+        "Asal Sekolah",
+        "Alamat",
+        "Status",
+        "Ada Akta",
+        "Ada KK",
+        "Ada KTP Ortu",
+        "Ada KIA",
+        "Ada Pas Foto 3x4"
+      ];
+
+      const rows = state.ppdb.map((p) => [
+        escapeCsvCell(p.regNumber || ""),
+        escapeCsvCell(p.studentName || ""),
+        escapeCsvCell(p.nik || ""),
+        escapeCsvCell(p.gender || ""),
+        escapeCsvCell(p.parentName || ""),
+        escapeCsvCell(p.phone || ""),
+        escapeCsvCell(p.previousSchool || ""),
+        escapeCsvCell(p.address || ""),
+        escapeCsvCell(p.status || "pending"),
+        escapeCsvCell(p.aktaUrl ? "Ya" : "Tidak"),
+        escapeCsvCell(p.kkUrl ? "Ya" : "Tidak"),
+        escapeCsvCell(p.ktpUrl ? "Ya" : "Tidak"),
+        escapeCsvCell(p.kiaUrl ? "Ya" : "Tidak"),
+        escapeCsvCell(p.pasfotoUrl ? "Ya" : "Tidak")
+      ].join(","));
+
+      const csvContent = "\uFEFF" + [headers.map(escapeCsvCell).join(","), ...rows].join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const today = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `Data-PPDB-MIM03-Wonoasri-${today}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("Data PPDB (CSV) berhasil diunduh.", "success");
+    };
+
+    // Unduh rekap lengkap data pendaftar PPDB beserta gambar QR Code pendaftaran
+    window.downloadPpdbRekapHtml = function () {
+      if (!ensureAdminAuthorized()) return;
+      if (!state.ppdb.length) {
+        showToast("Belum ada data pendaftar PPDB untuk diunduh.", "error");
+        return;
+      }
+
+      const cardsHtml = state.ppdb
+        .map((p, idx) => {
+          const qrUrl = generateRegistrationQrDataUrl(p);
+          return `
+            <div style="border:1px solid #cbd5e1;border-radius:12px;padding:16px;margin-bottom:16px;page-break-inside:avoid;">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;">
+                <div>
+                  <div style="font-size:12px;color:#64748b;font-weight:700;">#${idx + 1} • ${escapeHtml(p.regNumber || "-")}</div>
+                  <div style="font-size:18px;font-weight:800;color:#0b2559;margin-top:2px;">${escapeHtml(p.studentName || "")}</div>
+                  <div style="font-size:13px;color:#334155;margin-top:4px;">NIK: ${escapeHtml(p.nik || "-")} • Jenis Kelamin: ${escapeHtml(p.gender || "-")}</div>
+                  <div style="font-size:13px;color:#334155;margin-top:2px;">Orang Tua/Wali: ${escapeHtml(p.parentName || "-")} • HP/WA: ${escapeHtml(p.phone || "-")}</div>
+                  <div style="font-size:13px;color:#334155;margin-top:2px;">Asal Sekolah: ${escapeHtml(p.previousSchool || "-")}</div>
+                  <div style="font-size:13px;color:#334155;margin-top:2px;">Alamat: ${escapeHtml(p.address || "-")}</div>
+                  <div style="font-size:12px;font-weight:700;color:#1652d8;margin-top:6px;">Status: ${escapeHtml((p.status || "pending").toUpperCase())}</div>
+                </div>
+                <div style="text-align:center;">
+                  <img src="${qrUrl}" alt="QR Code ${escapeHtml(p.regNumber || "")}" style="width:190px;height:auto;border:1px solid #e2e8f0;border-radius:8px;" />
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const fullDoc = `<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Rekap Pendaftar PPDB — MI Muhammadiyah 03 Wonoasri</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; color: #0f172a; }
+    h1 { font-size: 20px; color: #0b2559; margin-bottom: 4px; }
+    p.meta { font-size: 13px; color: #475569; margin-top: 0; margin-bottom: 20px; }
+  </style>
+</head>
+<body>
+  <h1>REKAP DATA PENDAFTAR PPDB — MI MUHAMMADIYAH 03 WONOASRI</h1>
+  <p class="meta">Total Pendaftar: ${state.ppdb.length} siswa • Diunduh pada: ${new Date().toLocaleString("id-ID")}</p>
+  ${cardsHtml}
+</body>
+</html>`;
+
+      const blob = new Blob([fullDoc], { type: "text/html;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const today = new Date().toISOString().slice(0, 10);
+      link.href = url;
+      link.download = `Rekap-PPDB-QRCode-MIM03-${today}.html`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast("Rekap PPDB beserta QR Code berhasil diunduh.", "success");
     };
 
     // Pendaftaran PPDB Publik
@@ -1581,8 +2024,7 @@
           submitBtn.textContent = "Mengirim...";
         }
         await addDoc(collection(db, "ppdb_registrations"), data);
-        const studentNameVal = data.studentName;
-        const barcodeDataUrl = generateRegistrationBarcodeDataUrl(regNumber, studentNameVal);
+        const qrDataUrl = generateRegistrationQrDataUrl(data);
 
         document.getElementById("ppdb-form").reset();
         window.clearUploadedImage("ppdb-akta-url", "ppdb-akta-file", "ppdb-akta-preview");
@@ -1595,13 +2037,13 @@
           resultBox.innerHTML = `
             <p>Pendaftaran &amp; berkas berhasil dikirim! Simpan Nomor Registrasi Anda: <strong>${escapeHtml(regNumber)}</strong>.</p>
             <div class="bg-white rounded-xl p-3 border border-emerald-200 flex flex-col items-center gap-2.5">
-              <img id="ppdb-barcode-img" src="${barcodeDataUrl}" alt="Barcode Pendaftaran ${escapeHtml(regNumber)}" class="w-full max-w-xs h-auto rounded-lg" />
+              <img id="ppdb-barcode-img" src="${qrDataUrl}" alt="QR Code Pendaftaran ${escapeHtml(regNumber)}" class="w-full max-w-[240px] h-auto rounded-lg" />
               <button
                 type="button"
                 onclick="window.downloadRegistrationBarcode('${escapeHtml(regNumber)}')"
                 class="w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition"
               >
-                Unduh Barcode Pendaftaran (PNG)
+                Unduh QR Code Pendaftaran (PNG)
               </button>
             </div>
           `;
@@ -2270,3 +2712,4 @@
   </script>
 </body>
 </html>
+```
