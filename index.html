@@ -1569,9 +1569,9 @@
             <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(p.previousSchool || "-")}</td>
             <td class="py-3 px-4">${statusBadge}</td>
             <td class="py-3 px-4 text-right space-x-1 whitespace-nowrap">
-              <button onclick="window.updatePpdbStatus('${p.id}', 'accepted')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">Terima</button>
-              <button onclick="window.updatePpdbStatus('${p.id}', 'rejected')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold">Cadangan</button>
-              <button onclick="window.deleteDocItem('ppdb_registrations', '${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Hapus</button>
+              <button type="button" onclick="window.updatePpdbStatus('${p.id}', 'accepted')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">Terima</button>
+              <button type="button" onclick="window.updatePpdbStatus('${p.id}', 'rejected')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold">Cadangan</button>
+              <button type="button" onclick="window.deleteDocItem('ppdb_registrations', '${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Hapus</button>
             </td>
           </tr>
         `;
@@ -1590,8 +1590,8 @@
               <p class="text-xs text-slate-500 mt-0.5 line-clamp-2">${escapeHtml(n.content)}</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="window.startEditNotice('${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-royal text-xs font-semibold">Edit</button>
-              <button onclick="window.deleteDocItem('notices', '${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+              <button type="button" onclick="window.startEditNotice('${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-royal text-xs font-semibold">Edit</button>
+              <button type="button" onclick="window.deleteDocItem('notices', '${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
             </div>
           </div>
         `).join("");
@@ -1609,8 +1609,8 @@
               <p class="text-xs text-slate-500">${escapeHtml(ev.location)}</p>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button onclick="window.startEditEvent('${ev.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-royal text-xs font-semibold">Edit</button>
-              <button onclick="window.deleteDocItem('events', '${ev.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+              <button type="button" onclick="window.startEditEvent('${ev.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-royal text-xs font-semibold">Edit</button>
+              <button type="button" onclick="window.deleteDocItem('events', '${ev.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
             </div>
           </div>
         `).join("");
@@ -1627,8 +1627,8 @@
               <p class="text-[11px] text-brand-royal truncate">${escapeHtml(t.role)}</p>
             </div>
             <div class="flex items-center gap-1 shrink-0">
-              <button onclick="window.startEditTeacher('${t.id}')" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-royal text-xs font-semibold">Edit</button>
-              <button onclick="window.deleteDocItem('teachers', '${t.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+              <button type="button" onclick="window.startEditTeacher('${t.id}')" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-royal text-xs font-semibold">Edit</button>
+              <button type="button" onclick="window.deleteDocItem('teachers', '${t.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
             </div>
           </div>
         `).join("");
@@ -1644,8 +1644,8 @@
             <div class="p-2 flex items-center justify-between gap-1">
               <span class="text-[11px] font-semibold truncate">${escapeHtml(g.title)}</span>
               <div class="flex items-center gap-1 shrink-0">
-                <button onclick="window.startEditGallery('${g.id}')" class="text-brand-royal hover:underline text-[11px] font-bold px-1">Edit</button>
-                <button onclick="window.deleteDocItem('gallery', '${g.id}')" class="text-rose-600 hover:underline text-[11px] font-bold px-1">Hapus</button>
+                <button type="button" onclick="window.startEditGallery('${g.id}')" class="text-brand-royal hover:underline text-[11px] font-bold px-1">Edit</button>
+                <button type="button" onclick="window.deleteDocItem('gallery', '${g.id}')" class="text-rose-600 hover:underline text-[11px] font-bold px-1">Hapus</button>
               </div>
             </div>
           </div>
@@ -1655,6 +1655,84 @@
     // =========================================================================
     // FORM HANDLERS, EDIT MODES & CRUD OPERATIONS
     // =========================================================================
+    async function saveCollectionItem(colName, payload) {
+      try {
+        if (!db) throw new Error("Database tidak tersedia.");
+        await addDoc(collection(db, colName), payload);
+        showToast("Data berhasil disimpan!", "success");
+      } catch (err) {
+        showToast("Gagal menyimpan data: " + err.message, "error");
+      }
+    }
+
+    window.deleteDocItem = async (colName, docId) => {
+      try {
+        if (!db) throw new Error("Database tidak tersedia.");
+        if (!state.user) throw new Error("Silakan login sebagai admin terlebih dahulu.");
+
+        await deleteDoc(doc(db, colName, docId));
+
+        if (colName === "notices" && document.getElementById("notice-edit-id").value === docId) {
+          cancelEditNotice();
+        }
+        if (colName === "events" && document.getElementById("event-edit-id").value === docId) {
+          cancelEditEvent();
+        }
+        if (colName === "teachers" && document.getElementById("teacher-edit-id").value === docId) {
+          cancelEditTeacher();
+        }
+        if (colName === "gallery" && document.getElementById("gallery-edit-id").value === docId) {
+          cancelEditGallery();
+        }
+
+        showToast("Data berhasil dihapus.", "success");
+      } catch (err) {
+        showToast("Gagal menghapus data: " + err.message, "error");
+      }
+    };
+
+    window.updatePpdbStatus = async (docId, newStatus) => {
+      try {
+        if (!db) throw new Error("Database tidak tersedia.");
+        if (!state.user) throw new Error("Silakan login sebagai admin terlebih dahulu.");
+
+        await updateDoc(doc(db, "ppdb_registrations", docId), {
+          status: newStatus,
+          updatedAt: new Date().toISOString()
+        });
+        showToast("Status pendaftar PPDB diperbarui.", "success");
+      } catch (err) {
+        showToast("Gagal memperbarui status PPDB: " + err.message, "error");
+      }
+    };
+
+    window.handleSaveSettings = async (e) => {
+      e.preventDefault();
+      try {
+        if (!db) throw new Error("Database tidak tersedia.");
+        if (!state.user) throw new Error("Silakan login sebagai admin terlebih dahulu.");
+
+        const updatedSettings = {
+          yearsExcellence: document.getElementById("set-years").value.trim() || "25+",
+          totalStudents: document.getElementById("set-students").value.trim() || "320+",
+          totalTeachers: document.getElementById("set-teachers").value.trim() || "24+",
+          focusGrowth: document.getElementById("set-growth").value.trim() || "100%",
+          address: document.getElementById("set-address").value.trim(),
+          phone: document.getElementById("set-phone").value.trim(),
+          email: document.getElementById("set-email").value.trim(),
+          videoUrl: document.getElementById("set-video").value.trim(),
+          updatedAt: new Date().toISOString()
+        };
+
+        await setDoc(doc(db, "school_settings", "profile"), updatedSettings, { merge: true });
+        state.settings = { ...state.settings, ...updatedSettings };
+        applySettingsToUI();
+        showToast("Pengaturan profil & statistik berhasil disimpan!", "success");
+      } catch (err) {
+        showToast("Gagal menyimpan pengaturan: " + err.message, "error");
+      }
+    };
+
     // --- Notices Create & Edit ---
     window.startEditNotice = (id) => {
       const item = state.notices.find((n) => n.id === id);
