@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="id" class="scroll-smooth">
 <head>
@@ -60,6 +61,8 @@
       background-color: var(--bg-light);
       color: var(--text-dark);
       overflow-x: hidden;
+      max-width: 100vw;
+      -webkit-tap-highlight-color: transparent;
     }
 
     /* Portal School Backdrop & Accents */
@@ -108,30 +111,30 @@
   <!-- ===================================================================== -->
   <!-- PUBLIC WEBSITE VIEW (LAYOUT REFERENSI PORTAL SEKOLAH MODERN)        -->
   <!-- ===================================================================== -->
-  <div id="public-app-view" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
+  <div id="public-app-view" class="w-full max-w-7xl mx-auto px-2.5 sm:px-6 lg:px-8 py-3 sm:py-6">
 
     <!-- MAIN PORTAL SHELL -->
-    <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-blue-100 overflow-hidden">
+    <div class="bg-white/95 backdrop-blur-md rounded-2xl sm:rounded-3xl shadow-2xl border border-blue-100 overflow-hidden">
 
       <!-- 1. TOP INFO BAR -->
-      <div class="bg-[#081F4E] text-blue-100 px-4 sm:px-6 py-2 text-[11px] flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
-          <span class="inline-flex items-center gap-1.5">
-            <i class="ph-fill ph-map-pin text-amber-300"></i>
-            <span id="topbar-address">Kec. Wonoasri, Kab. Madiun, Jawa Timur</span>
+      <div class="bg-[#081F4E] text-blue-100 px-3 sm:px-6 py-2 text-[10px] sm:text-[11px] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1 min-w-0">
+          <span class="inline-flex items-center gap-1 truncate max-w-[230px] sm:max-w-none">
+            <i class="ph-fill ph-map-pin text-amber-300 shrink-0"></i>
+            <span id="topbar-address" class="truncate">Kec. Wonoasri, Kab. Madiun, Jawa Timur</span>
           </span>
-          <span class="inline-flex items-center gap-1.5">
-            <i class="ph-fill ph-phone text-emerald-300"></i>
+          <span class="inline-flex items-center gap-1">
+            <i class="ph-fill ph-phone text-emerald-300 shrink-0"></i>
             <span id="topbar-phone">+62 812-3456-7890</span>
           </span>
-          <span class="hidden sm:inline-flex items-center gap-1.5">
+          <span class="hidden md:inline-flex items-center gap-1.5">
             <i class="ph-fill ph-envelope text-sky-300"></i>
             <span id="topbar-email">info@mim03wonoasri.sch.id</span>
           </span>
         </div>
-        <div class="flex items-center gap-3">
-          <span class="hidden md:inline text-blue-200/90">Beranda &bull; Islami &bull; Berprestasi &bull; Berakhlak Mulia</span>
-          <button onclick="openAdminAuthOrDashboard()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold transition">
+        <div class="flex items-center gap-2 shrink-0">
+          <span class="hidden lg:inline text-blue-200/90">Beranda &bull; Islami &bull; Berprestasi &bull; Berakhlak Mulia</span>
+          <button onclick="openAdminAuthOrDashboard()" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold transition min-h-[28px]">
             <i class="ph-bold ph-shield-check text-amber-300"></i>
             <span id="topbar-admin-label">Admin</span>
           </button>
@@ -139,11 +142,11 @@
       </div>
 
       <!-- 2. HEADER IDENTITAS MADRASAH + NAVIGASI + PPDB ONLINE -->
-      <header id="beranda" class="bg-white border-b border-slate-100 px-4 sm:px-6 py-3 sticky top-0 z-30 shadow-sm">
-        <div class="flex items-center justify-between gap-3">
+      <header id="beranda" class="bg-white border-b border-slate-100 px-3 sm:px-6 py-2.5 sm:py-3 sticky top-0 z-30 shadow-sm">
+        <div class="flex items-center justify-between gap-2">
           <!-- Brand Left -->
-          <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
-            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brand-primary p-1 flex items-center justify-center shadow ring-2 ring-amber-400/70">
+          <a href="#beranda" class="flex items-center gap-2 min-w-0">
+            <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-brand-primary p-1 flex items-center justify-center shadow ring-2 ring-amber-400/70 shrink-0">
               <svg viewBox="0 0 64 64" class="w-full h-full">
                 <circle cx="32" cy="32" r="30" fill="#1446A0" />
                 <circle cx="32" cy="32" r="24" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="3 2" />
@@ -151,11 +154,11 @@
                 <circle cx="32" cy="45" r="4" fill="#10B981" />
               </svg>
             </div>
-            <div>
-              <span class="block font-display font-extrabold text-xs sm:text-sm md:text-base text-brand-dark leading-none">
+            <div class="min-w-0">
+              <span class="block font-display font-extrabold text-[11px] sm:text-sm md:text-base text-brand-dark leading-tight truncate">
                 MI MUHAMMADIYAH 03 WONOASRI
               </span>
-              <span class="block text-[10px] sm:text-[11px] font-semibold text-amber-600 mt-0.5">
+              <span class="block text-[9px] sm:text-[11px] font-semibold text-amber-600 mt-0.5 truncate">
                 Berprestasi &bull; Berkarakter &bull; Islami
               </span>
             </div>
@@ -173,14 +176,14 @@
           </nav>
 
           <!-- CTA & Mobile Toggle -->
-          <div class="flex items-center gap-2">
-            <button onclick="openSearchModal()" aria-label="Cari" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 flex items-center justify-center transition">
-              <i class="ph-bold ph-magnifying-glass"></i>
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <button onclick="openSearchModal()" aria-label="Cari" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 flex items-center justify-center transition">
+              <i class="ph-bold ph-magnifying-glass text-base"></i>
             </button>
-            <button onclick="openPpdbModal()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold text-xs shadow-md transition">
+            <button onclick="openPpdbModal()" class="px-2.5 sm:px-4 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold text-[11px] sm:text-xs shadow-md transition whitespace-nowrap">
               PPDB Online
             </button>
-            <button onclick="toggleMobileDrawer()" aria-label="Menu" class="xl:hidden w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
+            <button onclick="toggleMobileDrawer()" aria-label="Menu" class="xl:hidden w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-blue-50 hover:bg-blue-100 text-brand-dark flex items-center justify-center">
               <i class="ph-bold ph-list text-lg"></i>
             </button>
           </div>
@@ -188,30 +191,30 @@
       </header>
 
       <!-- 3. HERO BANNER (SEPERTI REFERENSI LAPTOP/MOBILE) -->
-      <section class="school-hero-banner relative text-white px-4 sm:px-8 py-7 sm:py-10 overflow-hidden">
+      <section class="school-hero-banner relative text-white px-4 sm:px-8 py-6 sm:py-10 overflow-hidden">
         <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-sky-400/20 blur-2xl pointer-events-none"></div>
         <div class="absolute left-1/3 -bottom-16 w-72 h-72 rounded-full bg-amber-300/15 blur-2xl pointer-events-none"></div>
 
-        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-center">
           <!-- Left Hero Copy -->
-          <div class="lg:col-span-7 space-y-3.5">
-            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[11px] shadow">
+          <div class="lg:col-span-7 space-y-3 text-center sm:text-left">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[10px] sm:text-[11px] shadow">
               <i class="ph-fill ph-graduation-cap"></i>
               <span>Website Resmi Madrasah</span>
             </span>
-            <h1 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight tracking-tight">
+            <h1 class="font-display font-extrabold text-xl sm:text-3xl md:text-4xl leading-tight tracking-tight">
               MI MUHAMMADIYAH 03 WONOASRI
             </h1>
-            <p class="text-xs sm:text-sm text-blue-100 max-w-xl leading-relaxed">
+            <p class="text-xs sm:text-sm text-blue-100 max-w-xl mx-auto sm:mx-0 leading-relaxed">
               Mewujudkan lingkungan belajar yang nyaman, religius, cerdas, berprestasi, dan berakhlakul karimah untuk generasi masa depan.
             </p>
-            <div class="flex flex-wrap items-center gap-2.5 pt-1">
-              <button onclick="openPpdbModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
-                <i class="ph-bold ph-user-plus"></i>
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center sm:justify-start gap-2.5 pt-1">
+              <button onclick="openPpdbModal()" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition w-full sm:w-auto">
+                <i class="ph-bold ph-user-plus text-base"></i>
                 <span>PPDB Online &bull; Daftar Siswa Baru</span>
               </button>
-              <a href="#tentang" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs sm:text-sm transition">
-                <i class="ph-bold ph-buildings"></i>
+              <a href="#tentang" class="inline-flex items-center justify-center gap-1.5 px-4 py-3 sm:py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs sm:text-sm transition w-full sm:w-auto">
+                <i class="ph-bold ph-buildings text-base"></i>
                 <span>Profil Sekolah &bull; Visi &amp; Misi</span>
               </a>
             </div>
@@ -219,20 +222,20 @@
 
           <!-- Right Hero Visual & Badge -->
           <div class="lg:col-span-5 relative">
-            <div class="relative rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl aspect-[16/9] bg-blue-900">
+            <div class="relative rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl aspect-[16/10] sm:aspect-[16/9] bg-blue-900">
               <img
                 src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1000&q=80"
                 onerror="this.src='https://placehold.co/800x450/1446A0/FFFFFF?text=MI+Muhammadiyah+03+Wonoasri'"
                 alt="Siswa MI Muhammadiyah 03 Wonoasri"
                 class="w-full h-full object-cover"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
-              <div class="absolute top-3 right-3 bg-amber-400 text-slate-950 rounded-2xl px-3 py-2 shadow-lg text-center leading-tight">
-                <span class="block text-[10px] font-extrabold uppercase">Madrasah</span>
-                <span class="block font-display font-extrabold text-xs">Berprestasi</span>
-                <span class="block text-[10px] font-bold">&amp; Berkarakter</span>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent"></div>
+              <div class="absolute top-2.5 right-2.5 sm:top-3 sm:right-3 bg-amber-400 text-slate-950 rounded-xl sm:rounded-2xl px-2.5 py-1.5 sm:px-3 sm:py-2 shadow-lg text-center leading-tight">
+                <span class="block text-[9px] sm:text-[10px] font-extrabold uppercase">Madrasah</span>
+                <span class="block font-display font-extrabold text-[11px] sm:text-xs">Berprestasi</span>
+                <span class="block text-[9px] sm:text-[10px] font-bold">&amp; Berkarakter</span>
               </div>
-              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-white/95 font-medium">
+              <div class="absolute bottom-2 left-2.5 right-2.5 flex flex-wrap items-center justify-between gap-1 text-[10px] sm:text-[11px] text-white/95 font-medium">
                 <span><i class="ph-fill ph-check-circle text-emerald-400"></i> Kurikulum Merdeka &amp; Kemenag</span>
                 <span><i class="ph-fill ph-book-open text-amber-300"></i> Tahfidz Al-Qur'an</span>
               </div>
@@ -242,8 +245,8 @@
       </section>
 
       <!-- 4. QUICK SERVICE ICON STRIP (BAR IKON LAYANAN) -->
-      <div class="bg-blue-50/80 border-y border-blue-100 px-3 sm:px-6 py-3">
-        <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 text-center">
+      <div class="bg-blue-50/80 border-y border-blue-100 px-2.5 sm:px-6 py-3">
+        <div class="grid grid-cols-4 sm:grid-cols-5 lg:grid-cols-10 gap-1.5 sm:gap-2 text-center">
           <button onclick="openPpdbModal()" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
             <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
               <i class="ph-bold ph-user-plus text-sm"></i>
@@ -308,8 +311,8 @@
       </div>
 
       <!-- 5. MAIN 3-COLUMN GRID (KEGIATAN UNGGULAN + BERITA TERBARU + PENGUMUMAN & AGENDA) -->
-      <section id="berita-agenda" class="p-4 sm:p-6 bg-slate-50/70">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+      <section id="berita-agenda" class="p-3 sm:p-6 bg-slate-50/70">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
 
           <!-- Kolom Kiri (4 Kolom): Sorotan Kegiatan & Galeri -->
           <div id="galeri" class="lg:col-span-4 bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
@@ -475,15 +478,15 @@
       </section>
 
       <!-- 9. FITUR LENGKAP WEBSITE SEKOLAH (10 KARTU SEPERTI BAGIAN BAWAH REFERENSI) -->
-      <section id="fitur-lengkap" class="px-4 sm:px-6 py-6 bg-white">
-        <div class="text-center mb-5">
-          <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-brand-dark text-white font-display font-bold text-xs shadow">
+      <section id="fitur-lengkap" class="px-3 sm:px-6 py-5 sm:py-6 bg-white">
+        <div class="text-center mb-4 sm:mb-5">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-brand-dark text-white font-display font-bold text-xs shadow">
             <i class="ph-fill ph-squares-four text-amber-300"></i>
             <span>Fitur Lengkap Website Madrasah</span>
           </span>
         </div>
 
-        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 sm:gap-3">
           <a href="#tentang" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
             <i class="ph-duotone ph-house-line text-2xl text-blue-600 mb-1.5 inline-block"></i>
             <span class="block font-display font-bold text-xs text-slate-900">Informasi Madrasah</span>
@@ -548,20 +551,20 @@
 
       <!-- 10. FOOTER KONTAK & COPYRIGHT -->
       <footer id="kontak" class="bg-[#081F4E] text-white px-4 sm:px-6 py-5">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+        <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-4 text-xs text-center md:text-left">
           <div>
             <p class="font-display font-bold text-sm">MI MUHAMMADIYAH 03 WONOASRI</p>
             <p id="footer-address" class="text-blue-200/80 mt-0.5">Kec. Wonoasri, Kab. Madiun, Jawa Timur</p>
           </div>
-          <div class="flex flex-wrap items-center gap-4 text-blue-100">
+          <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2.5 sm:gap-4 text-blue-100">
             <span><i class="ph-fill ph-phone text-emerald-400"></i> <span id="footer-phone">+62 812-3456-7890</span></span>
             <span><i class="ph-fill ph-envelope text-sky-400"></i> <span id="footer-email">info@mim03wonoasri.sch.id</span></span>
-            <button onclick="openAdminAuthOrDashboard()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300 transition">
+            <button onclick="openAdminAuthOrDashboard()" class="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold hover:bg-amber-300 transition">
               <span id="footer-admin-label">Login Admin</span>
             </button>
           </div>
         </div>
-        <div class="mt-4 pt-3 border-t border-white/10 text-center sm:text-left text-[11px] text-blue-200/70">
+        <div class="mt-4 pt-3 border-t border-white/10 text-center text-[11px] text-blue-200/70">
           &copy; <span id="current-year"></span> MI Muhammadiyah 03 Wonoasri. Seluruh Hak Cipta Dilindungi.
         </div>
       </footer>
@@ -575,22 +578,22 @@
   <div id="admin-dashboard-view" class="hidden min-h-screen bg-slate-100">
     <!-- Admin Top Header -->
     <header class="bg-brand-dark text-white sticky top-0 z-40 shadow-md">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        <div class="flex items-center gap-3">
-          <div class="w-9 h-9 rounded-xl bg-brand-royal flex items-center justify-center font-display font-bold">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2.5 sm:h-16 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-brand-royal flex items-center justify-center font-display font-bold shrink-0">
             MI
           </div>
-          <div>
-            <h1 class="font-display font-bold text-sm sm:text-base">Dashboard Admin — MI Muhammadiyah 03 Wonoasri</h1>
-            <p class="text-[11px] text-blue-200">Tambah, Edit &amp; Kelola Seluruh Data Madrasah</p>
+          <div class="min-w-0">
+            <h1 class="font-display font-bold text-xs sm:text-base truncate">Dashboard Admin — MI Muhammadiyah 03 Wonoasri</h1>
+            <p class="text-[10px] sm:text-[11px] text-blue-200 truncate">Tambah, Edit &amp; Kelola Seluruh Data Madrasah</p>
           </div>
         </div>
 
-        <div class="flex items-center gap-2.5">
-          <button onclick="switchToPublicView()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="switchToPublicView()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold transition">
             Lihat Website
           </button>
-          <button onclick="handleAdminLogout()" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold transition">
+          <button onclick="handleAdminLogout()" class="px-3 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-xs font-semibold transition">
             Keluar
           </button>
         </div>
@@ -598,9 +601,9 @@
     </header>
 
     <!-- Admin Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-5 sm:py-8">
       <!-- Admin Navigation Tabs -->
-      <div class="flex flex-wrap gap-2 mb-6">
+      <div class="flex flex-wrap gap-1.5 sm:gap-2 mb-5 sm:mb-6">
         <button onclick="switchAdminTab('ppdb')" id="tab-btn-ppdb" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-brand-royal text-white shadow-sm">
           Data Pendaftar PPDB
         </button>
@@ -2011,3 +2014,4 @@
   </script>
 </body>
 </html>
+```
