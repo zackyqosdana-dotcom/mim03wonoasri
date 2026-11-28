@@ -175,7 +175,7 @@
           </nav>
 
           <!-- CTA & Mobile Toggle -->
-          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <div class="flex items-center gap-2 shrink-0">
             <button onclick="openSearchModal()" aria-label="Cari" class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 flex items-center justify-center transition">
               <i class="ph-bold ph-magnifying-glass text-base"></i>
             </button>
@@ -1201,6 +1201,66 @@
     // =========================================================================
     // AUTHENTICATION STATE LISTENER (STRICT GOOGLE EMAIL WHITELIST)
     // =========================================================================
+    window.handleGoogleAdminLogin = async () => {
+      const btn = document.getElementById("admin-google-btn");
+      if (!auth) {
+        showToast("Layanan autentikasi belum siap. Periksa konfigurasi Firebase.", "error");
+        return;
+      }
+
+      try {
+        if (btn) {
+          btn.disabled = true;
+          btn.classList.add("opacity-70", "cursor-not-allowed");
+        }
+
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
+
+        const result = await signInWithPopup(auth, provider);
+        const signedInEmail = (result.user?.email || "").toLowerCase().trim();
+
+        if (signedInEmail !== ALLOWED_ADMIN_EMAIL) {
+          await signOut(auth);
+          state.user = null;
+          closeModal("modal-admin-login");
+          switchToPublicView();
+          showToast("Login ditolak! Hanya email resmi admin yang diizinkan.", "error");
+          return;
+        }
+
+        state.user = result.user;
+        closeModal("modal-admin-login");
+        switchToAdminView();
+        showToast("Berhasil masuk sebagai Admin (" + result.user.email + ")", "success");
+      } catch (err) {
+        if (err.code === "auth/popup-blocked") {
+          showToast("Popup login diblokir browser. Izinkan popup lalu coba lagi.", "error");
+        } else if (err.code !== "auth/popup-closed-by-user") {
+          showToast("Gagal login Google: " + (err.message || "Terjadi kesalahan"), "error");
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.classList.remove("opacity-70", "cursor-not-allowed");
+        }
+      }
+    };
+
+    window.handleAdminLogout = async () => {
+      try {
+        if (auth && state.user) {
+          await signOut(auth);
+        }
+      } catch (err) {
+        console.warn("Logout warning:", err.message);
+      } finally {
+        state.user = null;
+        switchToPublicView();
+        showToast("Anda telah keluar dari Dashboard Admin.", "info");
+      }
+    };
+
     if (auth) {
       onAuthStateChanged(auth, async (user) => {
         const footerLabel = document.getElementById("footer-admin-label");
