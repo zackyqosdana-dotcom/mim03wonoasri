@@ -50,7 +50,7 @@
       --primary-blue: #1446A0;
       --dark-blue: #09245C;
       --accent-royal: #2563EB;
-      --bg-light: #F4F7FC;
+      --bg-light: #F1F6FC;
       --surface-white: #FFFFFF;
       --text-dark: #0F172A;
       --text-muted: #475569;
@@ -62,53 +62,16 @@
       overflow-x: hidden;
     }
 
-    /* Hero Gradient & Bokeh Effects matching Reference Screenshot */
-    .hero-wrapper {
-      background: linear-gradient(125deg, #09245C 0%, #1446A0 48%, #2563EB 100%);
-      position: relative;
-      overflow: hidden;
+    /* Portal School Backdrop & Accents */
+    .portal-backdrop {
+      background:
+        radial-gradient(circle at 8% 12%, rgba(37, 99, 235, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 92% 18%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
+        linear-gradient(180deg, #E8F1FD 0%, #F4F8FD 45%, #EBF2FC 100%);
     }
 
-    .bokeh-circle {
-      position: absolute;
-      border-radius: 9999px;
-      background: radial-gradient(circle, rgba(96, 165, 250, 0.45) 0%, rgba(37, 99, 235, 0) 70%);
-      filter: blur(18px);
-      pointer-events: none;
-    }
-
-    .hero-image-blend {
-      mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 28%, black 100%);
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.85) 28%, black 100%);
-    }
-
-    @media (max-width: 1023px) {
-      .hero-image-blend {
-        mask-image: linear-gradient(to top, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.95) 100%);
-        -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.15) 0%, rgba(0,0,0,0.7) 50%, rgba(0,0,0,0.95) 100%);
-      }
-    }
-
-    /* Floating Glass Pill Navbar */
-    .glass-nav-pill {
-      background: rgba(255, 255, 255, 0.13);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-    }
-
-    .glass-feature-card {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    .glass-feature-card:hover {
-      transform: translateY(-6px);
-      background: #FFFFFF;
-      box-shadow: 0 22px 44px -12px rgba(20, 70, 160, 0.18);
+    .school-hero-banner {
+      background: linear-gradient(115deg, #09245C 0%, #1446A0 52%, #1D4ED8 100%);
     }
 
     /* Custom Scrollbar */
@@ -137,494 +100,477 @@
     }
   </style>
 </head>
-<body class="antialiased selection:bg-blue-600 selection:text-white">
+<body class="antialiased selection:bg-blue-600 selection:text-white portal-backdrop min-h-screen">
 
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
   <!-- ===================================================================== -->
-  <!-- PUBLIC WEBSITE VIEW                                                   -->
+  <!-- PUBLIC WEBSITE VIEW (LAYOUT REFERENSI PORTAL SEKOLAH MODERN)        -->
   <!-- ===================================================================== -->
-  <div id="public-app-view">
+  <div id="public-app-view" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
 
-    <!-- HERO SECTION + FLOATING GLASS NAVBAR -->
-    <header id="beranda" class="hero-wrapper text-white pb-24 lg:pb-32">
-      <!-- Ambient Bokeh Circles -->
-      <div class="bokeh-circle w-64 h-64 -top-12 left-10 opacity-70"></div>
-      <div class="bokeh-circle w-80 h-80 top-24 left-1/3 opacity-45"></div>
-      <div class="bokeh-circle w-56 h-56 bottom-12 right-1/4 opacity-60"></div>
+    <!-- MAIN PORTAL SHELL -->
+    <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl border border-blue-100 overflow-hidden">
 
-      <!-- Right Hero Background Image Blend -->
-      <div class="absolute inset-y-0 right-0 w-full lg:w-[58%] pointer-events-none">
-        <img
-          src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1400&q=80"
-          onerror="this.src='https://placehold.co/1200x800/1446A0/FFFFFF?text=MI+Muhammadiyah+03+Wonoasri'"
-          alt="Siswa MI Muhammadiyah 03 Wonoasri"
-          class="w-full h-full object-cover object-center hero-image-blend opacity-80 lg:opacity-95"
-        />
-        <div class="absolute inset-0 bg-gradient-to-r from-[#09245C] via-[#1446A0]/65 to-transparent lg:via-[#1446A0]/30"></div>
+      <!-- 1. TOP INFO BAR -->
+      <div class="bg-[#081F4E] text-blue-100 px-4 sm:px-6 py-2 text-[11px] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
+          <span class="inline-flex items-center gap-1.5">
+            <i class="ph-fill ph-map-pin text-amber-300"></i>
+            <span id="topbar-address">Kec. Wonoasri, Kab. Madiun, Jawa Timur</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5">
+            <i class="ph-fill ph-phone text-emerald-300"></i>
+            <span id="topbar-phone">+62 812-3456-7890</span>
+          </span>
+          <span class="hidden sm:inline-flex items-center gap-1.5">
+            <i class="ph-fill ph-envelope text-sky-300"></i>
+            <span id="topbar-email">info@mim03wonoasri.sch.id</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="hidden md:inline text-blue-200/90">Beranda &bull; Islami &bull; Berprestasi &bull; Berakhlak Mulia</span>
+          <button onclick="openAdminAuthOrDashboard()" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold transition">
+            <i class="ph-bold ph-shield-check text-amber-300"></i>
+            <span id="topbar-admin-label">Admin</span>
+          </button>
+        </div>
       </div>
 
-      <!-- TOP FLOATING NAVBAR -->
-      <nav class="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5">
-        <div class="flex items-center justify-between gap-4">
-          <!-- Brand Identity Left -->
-          <a href="#beranda" class="flex items-center gap-3 group shrink-0">
-            <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-white p-1.5 shadow-lg flex items-center justify-center ring-2 ring-blue-300/40 group-hover:scale-105 transition">
-              <!-- Emblem SVG Madrasah Muhammadiyah -->
+      <!-- 2. HEADER IDENTITAS MADRASAH + NAVIGASI + PPDB ONLINE -->
+      <header id="beranda" class="bg-white border-b border-slate-100 px-4 sm:px-6 py-3 sticky top-0 z-30 shadow-sm">
+        <div class="flex items-center justify-between gap-3">
+          <!-- Brand Left -->
+          <a href="#beranda" class="flex items-center gap-2.5 shrink-0">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-brand-primary p-1 flex items-center justify-center shadow ring-2 ring-amber-400/70">
               <svg viewBox="0 0 64 64" class="w-full h-full">
                 <circle cx="32" cy="32" r="30" fill="#1446A0" />
-                <circle cx="32" cy="32" r="24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-dasharray="3 2" />
+                <circle cx="32" cy="32" r="24" fill="none" stroke="#FBBF24" stroke-width="2.5" stroke-dasharray="3 2" />
                 <path d="M18 39 L32 33 L46 39 L46 23 L32 18 L18 23 Z" fill="#FFFFFF" />
-                <path d="M32 18 L32 33" stroke="#1446A0" stroke-width="2" />
                 <circle cx="32" cy="45" r="4" fill="#10B981" />
               </svg>
             </div>
             <div>
-              <span class="block font-display font-extrabold text-sm sm:text-base lg:text-lg tracking-tight leading-tight text-white">
-                MI MUHAMMADIYAH 03
+              <span class="block font-display font-extrabold text-xs sm:text-sm md:text-base text-brand-dark leading-none">
+                MI MUHAMMADIYAH 03 WONOASRI
               </span>
-              <span class="block text-[11px] sm:text-xs font-medium text-blue-200 tracking-wide">
-                Wonoasri • Islami &amp; Berprestasi
+              <span class="block text-[10px] sm:text-[11px] font-semibold text-amber-600 mt-0.5">
+                Berprestasi &bull; Berkarakter &bull; Islami
               </span>
             </div>
           </a>
 
-          <!-- Center Floating Glass Pill Menu (Desktop) -->
-          <div class="hidden xl:flex items-center gap-1 px-2 py-1.5 rounded-full glass-nav-pill shadow-glass">
-            <a href="#beranda" class="px-4 py-2 rounded-full bg-brand-royal text-white text-xs font-semibold shadow-sm">Beranda</a>
-            <a href="#tentang" class="px-3.5 py-2 rounded-full text-blue-50 hover:text-white hover:bg-white/10 text-xs font-medium transition">Profil</a>
-            <a href="#program" class="px-3.5 py-2 rounded-full text-blue-50 hover:text-white hover:bg-white/10 text-xs font-medium transition">Program</a>
-            <a href="#guru" class="px-3.5 py-2 rounded-full text-blue-50 hover:text-white hover:bg-white/10 text-xs font-medium transition">Guru</a>
-            <a href="#pengumuman" class="px-3.5 py-2 rounded-full text-blue-50 hover:text-white hover:bg-white/10 text-xs font-medium transition">Pengumuman</a>
-            <a href="#agenda" class="px-3.5 py-2 rounded-full text-blue-50 hover:text-white hover:bg-white/10 text-xs font-medium transition">Agenda</a>
-            <a href="#galeri" class="px-3.5 py-2 rounded-full text-blue-50 hover:text-white hover:bg-white/10 text-xs font-medium transition">Galeri</a>
-            <a href="#kontak" class="px-3.5 py-2 rounded-full text-blue-50 hover:text-white hover:bg-white/10 text-xs font-medium transition">Kontak</a>
-          </div>
+          <!-- Navigation Menu -->
+          <nav class="hidden xl:flex items-center gap-1 text-xs font-semibold text-slate-700">
+            <a href="#beranda" class="px-3 py-1.5 rounded-lg bg-brand-primary text-white">Beranda</a>
+            <a href="#tentang" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 hover:text-brand-primary transition">Profil</a>
+            <a href="#fitur-lengkap" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 hover:text-brand-primary transition">Akademik</a>
+            <a href="#berita-agenda" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 hover:text-brand-primary transition">Berita &amp; Agenda</a>
+            <a href="#guru" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 hover:text-brand-primary transition">Guru &amp; Staf</a>
+            <a href="#galeri" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 hover:text-brand-primary transition">Galeri</a>
+            <a href="#kontak" class="px-3 py-1.5 rounded-lg hover:bg-blue-50 hover:text-brand-primary transition">Kontak</a>
+          </nav>
 
-          <!-- Right Actions: Search + PPDB CTA Pill + Mobile Toggle -->
-          <div class="flex items-center gap-2.5">
-            <button onclick="openSearchModal()" aria-label="Cari informasi" class="w-10 h-10 rounded-full glass-nav-pill flex items-center justify-center text-white hover:bg-white/20 transition">
-              <i class="ph-bold ph-magnifying-glass text-base"></i>
+          <!-- CTA & Mobile Toggle -->
+          <div class="flex items-center gap-2">
+            <button onclick="openSearchModal()" aria-label="Cari" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-blue-50 text-slate-700 flex items-center justify-center transition">
+              <i class="ph-bold ph-magnifying-glass"></i>
             </button>
-
-            <button onclick="openPpdbModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-royal hover:bg-blue-500 text-white font-semibold text-xs sm:text-sm shadow-lg shadow-blue-950/30 border border-blue-400/40 transition transform hover:-translate-y-0.5">
-              <span>PPDB Online</span>
-              <i class="ph-bold ph-arrow-right"></i>
+            <button onclick="openPpdbModal()" class="px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white font-bold text-xs shadow-md transition">
+              PPDB Online
             </button>
-
-            <button onclick="toggleMobileDrawer()" aria-label="Buka Menu" class="xl:hidden w-10 h-10 rounded-full glass-nav-pill flex items-center justify-center text-white hover:bg-white/20 transition">
+            <button onclick="toggleMobileDrawer()" aria-label="Menu" class="xl:hidden w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center">
               <i class="ph-bold ph-list text-lg"></i>
             </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      <!-- HERO MAIN CONTENT -->
-      <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20">
-        <div class="max-w-2xl">
-          <!-- Welcome Pill Badge -->
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-nav-pill text-xs font-medium text-blue-100 mb-5">
-            <i class="ph-fill ph-graduation-cap text-amber-300 text-sm"></i>
-            <span>Selamat Datang di MI Muhammadiyah 03 Wonoasri</span>
-          </div>
+      <!-- 3. HERO BANNER (SEPERTI REFERENSI LAPTOP/MOBILE) -->
+      <section class="school-hero-banner relative text-white px-4 sm:px-8 py-7 sm:py-10 overflow-hidden">
+        <div class="absolute -right-12 -top-12 w-64 h-64 rounded-full bg-sky-400/20 blur-2xl pointer-events-none"></div>
+        <div class="absolute left-1/3 -bottom-16 w-72 h-72 rounded-full bg-amber-300/15 blur-2xl pointer-events-none"></div>
 
-          <!-- Main Headline -->
-          <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[52px] leading-[1.14] tracking-tight text-white mb-5">
-            Pendidikan Islami untuk <span class="text-sky-300">Masa Depan Gemilang</span>
-          </h1>
-
-          <!-- Subtitle -->
-          <p class="text-sm sm:text-base text-blue-100/95 leading-relaxed max-w-xl mb-8">
-            Di MI Muhammadiyah 03 Wonoasri, kami membina generasi Qur'ani dengan pendidikan berkualitas, pembiasaan akhlakul karimah, serta pembelajaran modern yang menyenangkan bagi setiap ananda.
-          </p>
-
-          <!-- Hero CTA Buttons -->
-          <div class="flex flex-wrap items-center gap-3.5">
-            <a href="#tentang" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-brand-royal hover:bg-blue-500 text-white font-semibold text-sm shadow-xl shadow-blue-950/35 border border-blue-400/30 transition transform hover:-translate-y-0.5">
-              <span>Jelajahi Madrasah</span>
-              <i class="ph-bold ph-arrow-right"></i>
-            </a>
-
-            <button onclick="openVideoModal()" class="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full glass-nav-pill hover:bg-white/20 text-white font-semibold text-sm transition">
-              <span class="w-6 h-6 rounded-full bg-white text-brand-primary flex items-center justify-center">
-                <i class="ph-fill ph-play text-xs ml-0.5"></i>
-              </span>
-              <span>Profil Video</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Handwritten Accent Quote (Bottom Right Hero matching Reference) -->
-        <div class="hidden lg:block absolute right-8 -bottom-10 text-right select-none pointer-events-none transform -rotate-6">
-          <p class="font-handwriting text-3xl text-white/90 drop-shadow">Langkah Kecil,</p>
-          <p class="font-handwriting text-3xl text-sky-200 drop-shadow -mt-1">Mimpi Besar</p>
-        </div>
-      </div>
-    </header>
-
-    <!-- =================================================================== -->
-    <!-- OVERLAPPING 4-COLUMN FEATURE CARDS                                  -->
-    <!-- =================================================================== -->
-    <section class="relative z-30 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-14 lg:-mt-16">
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5">
-        <!-- Card 1: Keunggulan Akademik -->
-        <a href="#program" class="glass-feature-card rounded-2xl p-5 shadow-card flex items-center justify-between gap-3 group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-full bg-blue-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-blue-600/25">
-              <i class="ph-duotone ph-book-open-text text-2xl"></i>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-sm text-slate-900 group-hover:text-brand-royal transition">Kurikulum Terpadu</h2>
-              <p class="text-xs text-slate-500 mt-0.5 leading-snug">Kemenag, Merdeka &amp; Tahfidz Al-Qur'an.</p>
+        <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <!-- Left Hero Copy -->
+          <div class="lg:col-span-7 space-y-3.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400 text-slate-950 font-extrabold text-[11px] shadow">
+              <i class="ph-fill ph-graduation-cap"></i>
+              <span>Website Resmi Madrasah</span>
+            </span>
+            <h1 class="font-display font-extrabold text-2xl sm:text-4xl leading-tight tracking-tight">
+              MI MUHAMMADIYAH 03 WONOASRI
+            </h1>
+            <p class="text-xs sm:text-sm text-blue-100 max-w-xl leading-relaxed">
+              Mewujudkan lingkungan belajar yang nyaman, religius, cerdas, berprestasi, dan berakhlakul karimah untuk generasi masa depan.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-1">
+              <button onclick="openPpdbModal()" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
+                <i class="ph-bold ph-user-plus"></i>
+                <span>PPDB Online &bull; Daftar Siswa Baru</span>
+              </button>
+              <a href="#tentang" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white font-semibold text-xs sm:text-sm transition">
+                <i class="ph-bold ph-buildings"></i>
+                <span>Profil Sekolah &bull; Visi &amp; Misi</span>
+              </a>
             </div>
           </div>
-          <i class="ph-bold ph-arrow-right text-brand-royal text-sm shrink-0 group-hover:translate-x-1 transition"></i>
-        </a>
 
-        <!-- Card 2: Pendidik Berpengalaman -->
-        <a href="#guru" class="glass-feature-card rounded-2xl p-5 shadow-card flex items-center justify-between gap-3 group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-emerald-500/25">
-              <i class="ph-duotone ph-users-three text-2xl"></i>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-sm text-slate-900 group-hover:text-emerald-600 transition">Guru Teladan</h2>
-              <p class="text-xs text-slate-500 mt-0.5 leading-snug">Pendidik sabar, ramah &amp; kompeten.</p>
-            </div>
-          </div>
-          <i class="ph-bold ph-arrow-right text-emerald-600 text-sm shrink-0 group-hover:translate-x-1 transition"></i>
-        </a>
-
-        <!-- Card 3: Prestasi Siswa -->
-        <a href="#galeri" class="glass-feature-card rounded-2xl p-5 shadow-card flex items-center justify-between gap-3 group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-full bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-500/25">
-              <i class="ph-duotone ph-trophy text-2xl"></i>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-sm text-slate-900 group-hover:text-amber-600 transition">Prestasi Gemilang</h2>
-              <p class="text-xs text-slate-500 mt-0.5 leading-snug">Juara olimpiade, tahfidz &amp; seni.</p>
-            </div>
-          </div>
-          <i class="ph-bold ph-arrow-right text-amber-600 text-sm shrink-0 group-hover:translate-x-1 transition"></i>
-        </a>
-
-        <!-- Card 4: Fasilitas Modern -->
-        <a href="#tentang" class="glass-feature-card rounded-2xl p-5 shadow-card flex items-center justify-between gap-3 group">
-          <div class="flex items-center gap-3.5">
-            <div class="w-12 h-12 rounded-full bg-violet-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-violet-600/25">
-              <i class="ph-duotone ph-buildings text-2xl"></i>
-            </div>
-            <div>
-              <h2 class="font-display font-bold text-sm text-slate-900 group-hover:text-violet-600 transition">Fasilitas Nyaman</h2>
-              <p class="text-xs text-slate-500 mt-0.5 leading-snug">Lingkungan belajar asri &amp; kondusif.</p>
-            </div>
-          </div>
-          <i class="ph-bold ph-arrow-right text-violet-600 text-sm shrink-0 group-hover:translate-x-1 transition"></i>
-        </a>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- ABOUT OUR SCHOOL & METRICS SECTION                                  -->
-    <!-- =================================================================== -->
-    <section id="tentang" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-20">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-        <!-- Left Photo with Location Pill -->
-        <div class="lg:col-span-5">
-          <div class="relative rounded-3xl overflow-hidden shadow-card bg-white p-2 border border-slate-100">
-            <div class="relative rounded-2xl overflow-hidden aspect-[4/3]">
+          <!-- Right Hero Visual & Badge -->
+          <div class="lg:col-span-5 relative">
+            <div class="relative rounded-2xl overflow-hidden border-2 border-white/30 shadow-xl aspect-[16/9] bg-blue-900">
               <img
-                src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=900&q=80"
-                onerror="this.src='https://placehold.co/800x600/1446A0/FFFFFF?text=Gedung+MI+Muhammadiyah+03+Wonoasri'"
-                alt="Gedung MI Muhammadiyah 03 Wonoasri"
+                src="https://images.unsplash.com/photo-1588072432836-e10032774350?auto=format&fit=crop&w=1000&q=80"
+                onerror="this.src='https://placehold.co/800x450/1446A0/FFFFFF?text=MI+Muhammadiyah+03+Wonoasri'"
+                alt="Siswa MI Muhammadiyah 03 Wonoasri"
                 class="w-full h-full object-cover"
               />
-              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/60 via-transparent to-transparent"></div>
-              <div class="absolute bottom-3.5 left-3.5 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 backdrop-blur-md text-white text-xs font-medium border border-white/15">
-                <i class="ph-fill ph-map-pin text-sky-400"></i>
-                <span id="display-location-badge">Wonoasri, Kab. Madiun, Jawa Timur</span>
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-950/65 via-transparent to-transparent"></div>
+              <div class="absolute top-3 right-3 bg-amber-400 text-slate-950 rounded-2xl px-3 py-2 shadow-lg text-center leading-tight">
+                <span class="block text-[10px] font-extrabold uppercase">Madrasah</span>
+                <span class="block font-display font-extrabold text-xs">Berprestasi</span>
+                <span class="block text-[10px] font-bold">&amp; Berkarakter</span>
+              </div>
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[11px] text-white/95 font-medium">
+                <span><i class="ph-fill ph-check-circle text-emerald-400"></i> Kurikulum Merdeka &amp; Kemenag</span>
+                <span><i class="ph-fill ph-book-open text-amber-300"></i> Tahfidz Al-Qur'an</span>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <!-- Middle Narrative -->
-        <div class="lg:col-span-4 space-y-4">
-          <span class="inline-block text-xs font-bold uppercase tracking-wider text-brand-royal">
-            TENTANG MADRASAH KAMI
-          </span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 leading-tight">
-            Membangun Karakter Islami Melalui <span class="text-brand-royal">Pendidikan</span>
-          </h2>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            <strong>MI Muhammadiyah 03 Wonoasri</strong> berkomitmen menyelenggarakan pendidikan dasar Islam yang unggul dalam prestasi akademik, kokoh dalam akidah, serta santun dalam perilaku.
-          </p>
-          <p class="text-sm text-slate-600 leading-relaxed">
-            Melalui pembiasaan shalat berjamaah, tahfidz Al-Qur'an, dan pendampingan karakter harian, kami menyiapkan generasi yang siap menghadapi masa depan dengan iman dan ilmu.
-          </p>
-          <div class="pt-2 flex flex-wrap gap-3">
-            <button onclick="openVisiMisiModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-brand-royal hover:bg-blue-700 text-white font-semibold text-xs sm:text-sm shadow-md transition">
-              <span>Visi &amp; Misi</span>
-              <i class="ph-bold ph-arrow-right"></i>
-            </button>
-            <button onclick="openStatusCheckModal()" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm border border-slate-200 transition">
-              <i class="ph-bold ph-magnifying-glass text-brand-royal"></i>
-              <span>Cek Status PPDB</span>
-            </button>
-          </div>
-        </div>
-
-        <!-- Right Vertical Key Metrics -->
-        <div class="lg:col-span-3">
-          <div class="bg-white rounded-3xl p-6 shadow-card border border-slate-100 space-y-5">
-            <!-- Metric 1 -->
-            <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-2xl bg-blue-50 text-brand-royal flex items-center justify-center shrink-0">
-                <i class="ph-duotone ph-calendar-check text-xl"></i>
-              </div>
-              <div>
-                <div id="metric-years" class="font-display font-extrabold text-xl text-slate-900">25+</div>
-                <div class="text-xs text-slate-500">Tahun Mengabdi</div>
-              </div>
-            </div>
-
-            <!-- Metric 2 -->
-            <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
-                <i class="ph-duotone ph-student text-xl"></i>
-              </div>
-              <div>
-                <div id="metric-students" class="font-display font-extrabold text-xl text-slate-900">320+</div>
-                <div class="text-xs text-slate-500">Siswa Aktif</div>
-              </div>
-            </div>
-
-            <!-- Metric 3 -->
-            <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-600 flex items-center justify-center shrink-0">
-                <i class="ph-duotone ph-chalkboard-teacher text-xl"></i>
-              </div>
-              <div>
-                <div id="metric-teachers" class="font-display font-extrabold text-xl text-slate-900">24+</div>
-                <div class="text-xs text-slate-500">Guru &amp; Tenaga Kependidikan</div>
-              </div>
-            </div>
-
-            <!-- Metric 4 -->
-            <div class="flex items-center gap-3.5">
-              <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
-                <i class="ph-duotone ph-trend-up text-xl"></i>
-              </div>
-              <div>
-                <div id="metric-growth" class="font-display font-extrabold text-xl text-slate-900">100%</div>
-                <div class="text-xs text-slate-500">Pembinaan Karakter Islami</div>
-              </div>
-            </div>
-          </div>
+      <!-- 4. QUICK SERVICE ICON STRIP (BAR IKON LAYANAN) -->
+      <div class="bg-blue-50/80 border-y border-blue-100 px-3 sm:px-6 py-3">
+        <div class="grid grid-cols-5 sm:grid-cols-10 gap-2 text-center">
+          <button onclick="openPpdbModal()" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
+            <span class="w-8 h-8 rounded-lg bg-blue-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <i class="ph-bold ph-user-plus text-sm"></i>
+            </span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">PPDB Online</span>
+          </button>
+          <a href="#fitur-lengkap" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
+            <span class="w-8 h-8 rounded-lg bg-emerald-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <i class="ph-bold ph-laptop text-sm"></i>
+            </span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">E-Learning</span>
+          </a>
+          <a href="#fitur-lengkap" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
+            <span class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <i class="ph-bold ph-file-text text-sm"></i>
+            </span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">E-Rapor</span>
+          </a>
+          <a href="#fitur-lengkap" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
+            <span class="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <i class="ph-bold ph-books text-sm"></i>
+            </span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">Perpustakaan</span>
+          </a>
+          <a href="#berita-agenda" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
+            <span class="w-8 h-8 rounded-lg bg-sky-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <i class="ph-bold ph-calendar text-sm"></i>
+            </span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">Jadwal</span>
+          </a>
+          <a href="#berita-agenda" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
+            <span class="w-8 h-8 rounded-lg bg-teal-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <i class="ph-bold ph-newspaper text-sm"></i>
+            </span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">Info Madrasah</span>
+          </a>
+          <a href="#galeri" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
+            <span class="w-8 h-8 rounded-lg bg-rose-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <i class="ph-bold ph-image text-sm"></i>
+            </span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">Galeri</span>
+          </a>
+          <a href="#guru" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
+            <span class="w-8 h-8 rounded-lg bg-purple-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <i class="ph-bold ph-trophy text-sm"></i>
+            </span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">Prestasi</span>
+          </a>
+          <button onclick="openStatusCheckModal()" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
+            <span class="w-8 h-8 rounded-lg bg-orange-500 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <i class="ph-bold ph-download-simple text-sm"></i>
+            </span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">Cek PPDB</span>
+          </button>
+          <a href="#kontak" class="group flex flex-col items-center gap-1 p-1.5 rounded-xl hover:bg-white transition">
+            <span class="w-8 h-8 rounded-lg bg-cyan-600 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+              <i class="ph-bold ph-headset text-sm"></i>
+            </span>
+            <span class="text-[10px] font-bold text-slate-700 leading-tight">Layanan</span>
+          </a>
         </div>
       </div>
-    </section>
 
-    <!-- =================================================================== -->
-    <!-- SPLIT SECTION: ACADEMIC PROGRAMS (LEFT) & LATEST NOTICES (RIGHT)    -->
-    <!-- =================================================================== -->
-    <section id="program" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
-        <!-- Left Card: Our Academic Programs -->
-        <div class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-100">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+      <!-- 5. MAIN 3-COLUMN GRID (KEGIATAN UNGGULAN + BERITA TERBARU + PENGUMUMAN & AGENDA) -->
+      <section id="berita-agenda" class="p-4 sm:p-6 bg-slate-50/70">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+          <!-- Kolom Kiri (4 Kolom): Sorotan Kegiatan & Galeri -->
+          <div id="galeri" class="lg:col-span-4 bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm flex flex-col justify-between">
             <div>
-              <span class="block text-[11px] font-bold uppercase tracking-wider text-brand-royal">PROGRAM PENDIDIKAN</span>
-              <h2 class="font-display font-extrabold text-xl sm:text-2xl text-slate-900 mt-0.5">
-                Jelajahi <span class="text-brand-royal">Program Unggulan</span>
+              <div class="flex items-center justify-between mb-3">
+                <h2 class="font-display font-bold text-sm text-brand-dark flex items-center gap-1.5">
+                  <i class="ph-fill ph-sparkle text-amber-500"></i>
+                  <span>Sorotan &amp; Galeri Kegiatan</span>
+                </h2>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-50 text-brand-primary">Dokumentasi</span>
+              </div>
+              <div id="public-gallery-grid" class="grid grid-cols-1 gap-3">
+                <!-- Populated from Firestore -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Tengah (4 Kolom): Berita Terbaru -->
+          <div class="lg:col-span-4 bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-100">
+              <h2 class="font-display font-bold text-sm text-brand-dark flex items-center gap-1.5">
+                <i class="ph-fill ph-newspaper text-brand-primary"></i>
+                <span>Berita Terbaru</span>
               </h2>
-            </div>
-            <button onclick="openPpdbModal()" class="text-xs font-semibold text-brand-royal hover:underline inline-flex items-center gap-1">
-              <span>Daftar Sekarang</span>
-              <i class="ph-bold ph-arrow-right"></i>
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            <!-- Program 1 -->
-            <div class="rounded-2xl p-4 bg-blue-50/70 border border-blue-100 hover:border-blue-300 transition">
-              <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center mb-3">
-                <i class="ph-duotone ph-book-bookmark text-xl"></i>
-              </div>
-              <h3 class="font-display font-bold text-sm text-slate-900">Kelas Tahfidz</h3>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Target hafalan Juz 30 &amp; surat pilihan dengan metode talaqqi.</p>
-            </div>
-
-            <!-- Program 2 -->
-            <div class="rounded-2xl p-4 bg-emerald-50/70 border border-emerald-100 hover:border-emerald-300 transition">
-              <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center mb-3">
-                <i class="ph-duotone ph-mosque text-xl"></i>
-              </div>
-              <h3 class="font-display font-bold text-sm text-slate-900">Bina Ibadah</h3>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Shalat Dhuha, Dzuhur berjamaah, doa harian &amp; adab Islami.</p>
-            </div>
-
-            <!-- Program 3 -->
-            <div class="rounded-2xl p-4 bg-purple-50/70 border border-purple-100 hover:border-purple-300 transition">
-              <div class="w-10 h-10 rounded-xl bg-purple-600 text-white flex items-center justify-center mb-3">
-                <i class="ph-duotone ph-medal text-xl"></i>
-              </div>
-              <h3 class="font-display font-bold text-sm text-slate-900">Ekstrakurikuler</h3>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Hizbul Wathan, Tapak Suci, Drumband, Kaligrafi &amp; Sains.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Right Card: Latest Notice -->
-        <div id="pengumuman" class="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 shadow-card border border-slate-100 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between gap-2 mb-5">
-              <div class="flex items-center gap-2.5">
-                <span class="w-9 h-9 rounded-xl bg-blue-50 text-brand-royal flex items-center justify-center">
-                  <i class="ph-duotone ph-megaphone text-xl"></i>
-                </span>
-                <h2 class="font-display font-extrabold text-lg sm:text-xl text-slate-900">Pengumuman Terbaru</h2>
-              </div>
-              <button onclick="openAllNoticesModal()" class="text-xs font-semibold text-brand-royal hover:underline inline-flex items-center gap-1">
-                <span>Semua</span>
-                <i class="ph-bold ph-arrow-right"></i>
+              <button onclick="openAllNoticesModal()" class="text-[11px] font-bold text-brand-primary hover:underline">
+                Lihat Semua &raquo;
               </button>
             </div>
-
-            <!-- Dynamic Notice Container -->
             <div id="public-notices-list" class="space-y-3">
               <!-- Populated from Firestore -->
             </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- =================================================================== -->
-    <!-- TEACHERS DIRECTORY & UPCOMING EVENTS                                -->
-    <!-- =================================================================== -->
-    <section id="guru" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-royal">TENAGA PENDIDIK &amp; KEPENDIDIKAN</span>
-          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-slate-900 mt-1">
-            Guru &amp; Staf <span class="text-brand-royal">Madrasah</span>
-          </h2>
+          <!-- Kolom Kanan (4 Kolom): Pengumuman & Agenda Kegiatan -->
+          <div class="lg:col-span-4 space-y-4">
+            <!-- Pengumuman Card -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between mb-2.5 pb-1.5 border-b border-slate-100">
+                <h2 class="font-display font-bold text-sm text-brand-dark flex items-center gap-1.5">
+                  <i class="ph-fill ph-megaphone text-amber-500"></i>
+                  <span>Pengumuman</span>
+                </h2>
+                <button onclick="openAllNoticesModal()" class="text-[11px] font-bold text-brand-primary hover:underline">
+                  Lihat Semua &raquo;
+                </button>
+              </div>
+              <div id="public-announcements-list" class="space-y-2">
+                <!-- Populated from Firestore -->
+              </div>
+            </div>
+
+            <!-- Agenda Kegiatan Card -->
+            <div class="bg-white rounded-2xl p-4 border border-slate-200/80 shadow-sm">
+              <div class="flex items-center justify-between mb-2.5 pb-1.5 border-b border-slate-100">
+                <h2 class="font-display font-bold text-sm text-brand-dark flex items-center gap-1.5">
+                  <i class="ph-fill ph-calendar-check text-emerald-600"></i>
+                  <span>Agenda Kegiatan</span>
+                </h2>
+                <span class="text-[10px] font-semibold text-slate-400">Terjadwal</span>
+              </div>
+              <div id="public-events-list" class="space-y-2">
+                <!-- Populated from Firestore -->
+              </div>
+            </div>
+          </div>
+
         </div>
-        <div class="relative w-full sm:w-64">
-          <i class="ph-bold ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+      </section>
+
+      <!-- 6. QUICK PROFILE PILLS BAR (VISI MISI, STRUKTUR, GURU & STAF, FASILITAS) -->
+      <section id="tentang" class="px-4 sm:px-6 py-3.5 bg-white border-t border-slate-100">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+          <button onclick="openVisiMisiModal()" class="flex items-center gap-3 p-2.5 rounded-xl bg-blue-50/70 hover:bg-blue-100/70 border border-blue-100 text-left transition">
+            <span class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center shrink-0">
+              <i class="ph-bold ph-compass text-lg"></i>
+            </span>
+            <div>
+              <span class="block font-display font-bold text-xs text-slate-900">Visi &amp; Misi</span>
+              <span class="block text-[10px] text-slate-500">Tujuan &amp; arah pendidikan</span>
+            </div>
+          </button>
+
+          <button onclick="openVisiMisiModal()" class="flex items-center gap-3 p-2.5 rounded-xl bg-teal-50/70 hover:bg-teal-100/70 border border-teal-100 text-left transition">
+            <span class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center shrink-0">
+              <i class="ph-bold ph-tree-structure text-lg"></i>
+            </span>
+            <div>
+              <span class="block font-display font-bold text-xs text-slate-900">Struktur Organisasi</span>
+              <span class="block text-[10px] text-slate-500">Pengelola madrasah</span>
+            </div>
+          </button>
+
+          <a href="#guru" class="flex items-center gap-3 p-2.5 rounded-xl bg-amber-50/70 hover:bg-amber-100/70 border border-amber-100 text-left transition">
+            <span class="w-9 h-9 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0">
+              <i class="ph-bold ph-chalkboard-teacher text-lg"></i>
+            </span>
+            <div>
+              <span class="block font-display font-bold text-xs text-slate-900">Guru &amp; Staf</span>
+              <span class="block text-[10px] text-slate-500">Tenaga pendidik &amp; kependidikan</span>
+            </div>
+          </a>
+
+          <button onclick="openVideoModal()" class="flex items-center gap-3 p-2.5 rounded-xl bg-emerald-50/70 hover:bg-emerald-100/70 border border-emerald-100 text-left transition">
+            <span class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0">
+              <i class="ph-bold ph-buildings text-lg"></i>
+            </span>
+            <div>
+              <span class="block font-display font-bold text-xs text-slate-900">Fasilitas Madrasah</span>
+              <span class="block text-[10px] text-slate-500">Sarana &amp; prasarana belajar</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- 7. STATS STRIP (SEPERTI REFERENSI BAR STATISTIK) -->
+      <section class="bg-gradient-to-r from-[#09245C] via-[#1446A0] to-[#09245C] text-white px-4 sm:px-6 py-4">
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4 text-center divide-y sm:divide-y-0 sm:divide-x divide-white/15">
+          <div class="pt-2 sm:pt-0">
+            <div id="metric-students" class="font-display font-extrabold text-lg sm:text-xl text-amber-300">320+</div>
+            <div class="text-[11px] text-blue-100">Total Siswa</div>
+          </div>
+          <div class="pt-2 sm:pt-0">
+            <div id="metric-teachers" class="font-display font-extrabold text-lg sm:text-xl text-emerald-300">24+</div>
+            <div class="text-[11px] text-blue-100">Tenaga Pendidik</div>
+          </div>
+          <div class="pt-2 sm:pt-0">
+            <div id="metric-years" class="font-display font-extrabold text-lg sm:text-xl text-sky-300">25+</div>
+            <div class="text-[11px] text-blue-100">Tahun Mengabdi</div>
+          </div>
+          <div class="pt-2 sm:pt-0">
+            <div id="metric-growth" class="font-display font-extrabold text-lg sm:text-xl text-amber-300">100%</div>
+            <div class="text-[11px] text-blue-100">Pembinaan Akhlak</div>
+          </div>
+          <div class="pt-2 sm:pt-0">
+            <div class="font-display font-extrabold text-lg sm:text-xl text-emerald-300">12+</div>
+            <div class="text-[11px] text-blue-100">Program &amp; Ekskul</div>
+          </div>
+          <div class="pt-2 sm:pt-0">
+            <div class="font-display font-extrabold text-lg sm:text-xl text-sky-300">Juz 30</div>
+            <div class="text-[11px] text-blue-100">Target Tahfidz</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. DIREKTORI GURU & STAF -->
+      <section id="guru" class="px-4 sm:px-6 py-6 bg-slate-50/60 border-b border-slate-100">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="font-display font-extrabold text-base sm:text-lg text-brand-dark">Guru &amp; Tenaga Kependidikan</h2>
+            <p class="text-xs text-slate-500">Pendidik MI Muhammadiyah 03 Wonoasri yang berdedikasi</p>
+          </div>
           <input
             type="text"
             id="teacher-search-input"
             oninput="filterPublicTeachers(this.value)"
             placeholder="Cari nama guru atau jabatan..."
-            class="w-full pl-9 pr-4 py-2.5 rounded-full bg-white border border-slate-200 text-xs sm:text-sm focus:outline-none focus:border-brand-royal"
+            class="w-full sm:w-60 px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:border-brand-primary"
           />
         </div>
-      </div>
+        <div id="public-teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Populated from Firestore -->
+        </div>
+      </section>
 
-      <div id="public-teachers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Populated from Firestore -->
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- UPCOMING EVENTS & GALLERY SECTION                                   -->
-    <!-- =================================================================== -->
-    <section id="agenda" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        <!-- Events Column -->
-        <div class="lg:col-span-5">
-          <span class="text-xs font-bold uppercase tracking-wider text-brand-royal">KALENDER KEGIATAN</span>
-          <h2 class="font-display font-extrabold text-2xl text-slate-900 mt-1 mb-5">Agenda Madrasah</h2>
-          <div id="public-events-list" class="space-y-3.5">
-            <!-- Populated from Firestore -->
-          </div>
+      <!-- 9. FITUR LENGKAP WEBSITE SEKOLAH (10 KARTU SEPERTI BAGIAN BAWAH REFERENSI) -->
+      <section id="fitur-lengkap" class="px-4 sm:px-6 py-6 bg-white">
+        <div class="text-center mb-5">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-brand-dark text-white font-display font-bold text-xs shadow">
+            <i class="ph-fill ph-squares-four text-amber-300"></i>
+            <span>Fitur Lengkap Website Madrasah</span>
+          </span>
         </div>
 
-        <!-- Gallery Column -->
-        <div id="galeri" class="lg:col-span-7">
-          <div class="flex items-end justify-between mb-5">
-            <div>
-              <span class="text-xs font-bold uppercase tracking-wider text-brand-royal">DOKUMENTASI KEGIATAN</span>
-              <h2 class="font-display font-extrabold text-2xl text-slate-900 mt-1">Galeri Madrasah</h2>
-            </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+          <a href="#tentang" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
+            <i class="ph-duotone ph-house-line text-2xl text-blue-600 mb-1.5 inline-block"></i>
+            <span class="block font-display font-bold text-xs text-slate-900">Informasi Madrasah</span>
+            <span class="block text-[10px] text-slate-500">Profil &amp; arah visi</span>
+          </a>
+
+          <button onclick="openPpdbModal()" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
+            <i class="ph-duotone ph-user-circle-plus text-2xl text-purple-600 mb-1.5 inline-block"></i>
+            <span class="block font-display font-bold text-xs text-slate-900">PPDB Online</span>
+            <span class="block text-[10px] text-slate-500">Pendaftaran digital</span>
+          </button>
+
+          <a href="#berita-agenda" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
+            <i class="ph-duotone ph-graduation-cap text-2xl text-indigo-600 mb-1.5 inline-block"></i>
+            <span class="block font-display font-bold text-xs text-slate-900">Akademik &amp; Tahfidz</span>
+            <span class="block text-[10px] text-slate-500">Kurikulum terpadu</span>
+          </a>
+
+          <button onclick="openVisiMisiModal()" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
+            <i class="ph-duotone ph-book-open text-2xl text-rose-600 mb-1.5 inline-block"></i>
+            <span class="block font-display font-bold text-xs text-slate-900">Literasi &amp; Kitab</span>
+            <span class="block text-[10px] text-slate-500">Pembiasaan baca</span>
+          </button>
+
+          <button onclick="openVideoModal()" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
+            <i class="ph-duotone ph-desktop text-2xl text-sky-600 mb-1.5 inline-block"></i>
+            <span class="block font-display font-bold text-xs text-slate-900">Media Pembelajaran</span>
+            <span class="block text-[10px] text-slate-500">Materi &amp; video</span>
+          </button>
+
+          <button onclick="openStatusCheckModal()" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
+            <i class="ph-duotone ph-clipboard-text text-2xl text-emerald-600 mb-1.5 inline-block"></i>
+            <span class="block font-display font-bold text-xs text-slate-900">Cek Status PPDB</span>
+            <span class="block text-[10px] text-slate-500">Pantau seleksi</span>
+          </button>
+
+          <a href="#berita-agenda" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
+            <i class="ph-duotone ph-calendar-star text-2xl text-amber-600 mb-1.5 inline-block"></i>
+            <span class="block font-display font-bold text-xs text-slate-900">Kegiatan &amp; Agenda</span>
+            <span class="block text-[10px] text-slate-500">Kalender madrasah</span>
+          </a>
+
+          <a href="#galeri" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
+            <i class="ph-duotone ph-images text-2xl text-teal-600 mb-1.5 inline-block"></i>
+            <span class="block font-display font-bold text-xs text-slate-900">Galeri Kegiatan</span>
+            <span class="block text-[10px] text-slate-500">Dokumentasi foto</span>
+          </a>
+
+          <a href="#guru" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
+            <i class="ph-duotone ph-trophy text-2xl text-yellow-500 mb-1.5 inline-block"></i>
+            <span class="block font-display font-bold text-xs text-slate-900">Prestasi Siswa</span>
+            <span class="block text-[10px] text-slate-500">Kejuaraan &amp; tahfidz</span>
+          </a>
+
+          <a href="#kontak" class="p-3.5 rounded-2xl bg-slate-50 hover:bg-blue-50 border border-slate-200/80 text-center transition group">
+            <i class="ph-duotone ph-cloud-arrow-down text-2xl text-cyan-600 mb-1.5 inline-block"></i>
+            <span class="block font-display font-bold text-xs text-slate-900">Layanan Madrasah</span>
+            <span class="block text-[10px] text-slate-500">Kontak &amp; informasi</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 10. FOOTER KONTAK & COPYRIGHT -->
+      <footer id="kontak" class="bg-[#081F4E] text-white px-4 sm:px-6 py-5">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+          <div>
+            <p class="font-display font-bold text-sm">MI MUHAMMADIYAH 03 WONOASRI</p>
+            <p id="footer-address" class="text-blue-200/80 mt-0.5">Kec. Wonoasri, Kab. Madiun, Jawa Timur</p>
           </div>
-          <div id="public-gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
-            <!-- Populated from Firestore -->
+          <div class="flex flex-wrap items-center gap-4 text-blue-100">
+            <span><i class="ph-fill ph-phone text-emerald-400"></i> <span id="footer-phone">+62 812-3456-7890</span></span>
+            <span><i class="ph-fill ph-envelope text-sky-400"></i> <span id="footer-email">info@mim03wonoasri.sch.id</span></span>
+            <button onclick="openAdminAuthOrDashboard()" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 font-bold hover:bg-amber-300 transition">
+              <span id="footer-admin-label">Login Admin</span>
+            </button>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- =================================================================== -->
-    <!-- CONTACT & FOOTER                                                    -->
-    <!-- =================================================================== -->
-    <footer id="kontak" class="bg-[#09245C] text-white pt-14 pb-8">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/15">
-          <div class="lg:col-span-2 space-y-3">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-full bg-white p-1.5 flex items-center justify-center">
-                <svg viewBox="0 0 64 64" class="w-full h-full">
-                  <circle cx="32" cy="32" r="30" fill="#1446A0" />
-                  <path d="M18 39 L32 33 L46 39 L46 23 L32 18 L18 23 Z" fill="#FFFFFF" />
-                </svg>
-              </div>
-              <div>
-                <h3 class="font-display font-extrabold text-base">MI MUHAMMADIYAH 03 WONOASRI</h3>
-                <p class="text-xs text-blue-200">Islami • Berprestasi • Berakhlak Mulia</p>
-              </div>
-            </div>
-            <p class="text-xs sm:text-sm text-blue-100/80 max-w-md leading-relaxed">
-              Lembaga pendidikan dasar di bawah naungan Persyarikatan Muhammadiyah yang berdedikasi mencetak generasi cerdas, religius, dan berdaya saing.
-            </p>
-          </div>
-
-          <div class="space-y-2.5 text-xs sm:text-sm">
-            <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs">Kontak Madrasah</h4>
-            <p class="flex items-start gap-2 text-blue-100/85">
-              <i class="ph-fill ph-map-pin text-sky-400 mt-0.5"></i>
-              <span id="footer-address">Kecamatan Wonoasri, Kabupaten Madiun, Jawa Timur</span>
-            </p>
-            <p class="flex items-center gap-2 text-blue-100/85">
-              <i class="ph-fill ph-phone text-sky-400"></i>
-              <span id="footer-phone">+62 812-3456-7890</span>
-            </p>
-            <p class="flex items-center gap-2 text-blue-100/85">
-              <i class="ph-fill ph-envelope text-sky-400"></i>
-              <span id="footer-email">info@mim03wonoasri.sch.id</span>
-            </p>
-          </div>
-
-          <div class="space-y-2.5 text-xs sm:text-sm">
-            <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs">Layanan Cepat</h4>
-            <ul class="space-y-2 text-blue-100/85">
-              <li><button onclick="openPpdbModal()" class="hover:text-white transition">Pendaftaran PPDB Online</button></li>
-              <li><button onclick="openStatusCheckModal()" class="hover:text-white transition">Cek Status Pendaftaran</button></li>
-              <li><button onclick="openVisiMisiModal()" class="hover:text-white transition">Visi &amp; Misi Madrasah</button></li>
-              <li>
-                <button onclick="openAdminAuthOrDashboard()" class="inline-flex items-center gap-1.5 text-amber-300 hover:text-amber-200 font-semibold transition">
-                  <i class="ph-bold ph-shield-check"></i>
-                  <span id="footer-admin-label">Portal Admin Madrasah</span>
-                </button>
-              </li>
-            </ul>
-          </div>
+        <div class="mt-4 pt-3 border-t border-white/10 text-center sm:text-left text-[11px] text-blue-200/70">
+          &copy; <span id="current-year"></span> MI Muhammadiyah 03 Wonoasri. Seluruh Hak Cipta Dilindungi.
         </div>
+      </footer>
 
-        <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-200/75">
-          <p>&copy; <span id="current-year"></span> MI Muhammadiyah 03 Wonoasri. Seluruh Hak Cipta Dilindungi.</p>
-          <p>Sistem Informasi &amp; PPDB Online Madrasah</p>
-        </div>
-      </div>
-    </footer>
+    </div>
   </div>
 
   <!-- ===================================================================== -->
-  <!-- ADMIN DASHBOARD VIEW (PROTECTED BY GOOGLE AUTH WHITELIST)             -->
+  <!-- ADMIN DASHBOARD VIEW (WITH FULL EDIT + CREATE + DELETE)                -->
   <!-- ===================================================================== -->
   <div id="admin-dashboard-view" class="hidden min-h-screen bg-slate-100">
     <!-- Admin Top Header -->
@@ -636,7 +582,7 @@
           </div>
           <div>
             <h1 class="font-display font-bold text-sm sm:text-base">Dashboard Admin — MI Muhammadiyah 03 Wonoasri</h1>
-            <p class="text-[11px] text-blue-200">Manajemen PPDB, Pengumuman, Agenda, Guru &amp; Galeri</p>
+            <p class="text-[11px] text-blue-200">Tambah, Edit &amp; Kelola Seluruh Data Madrasah</p>
           </div>
         </div>
 
@@ -659,10 +605,10 @@
           Data Pendaftar PPDB
         </button>
         <button onclick="switchAdminTab('notices')" id="tab-btn-notices" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-50">
-          Kelola Pengumuman
+          Berita &amp; Pengumuman
         </button>
         <button onclick="switchAdminTab('events')" id="tab-btn-events" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-50">
-          Kelola Agenda
+          Agenda Kegiatan
         </button>
         <button onclick="switchAdminTab('teachers')" id="tab-btn-teachers" class="admin-tab-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 hover:bg-slate-50">
           Direktori Guru
@@ -680,7 +626,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
             <h2 class="font-display font-bold text-lg text-slate-900">Daftar Calon Peserta Didik Baru (PPDB)</h2>
-            <p class="text-xs text-slate-500">Verifikasi berkas dan perbarui status penerimaan siswa.</p>
+            <p class="text-xs text-slate-500">Verifikasi berkas, edit data pendaftar, atau perbarui status penerimaan.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <select id="admin-ppdb-filter" onchange="renderAdminPpdbTable()" class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-medium bg-white">
@@ -716,23 +662,29 @@
         </div>
       </div>
 
-      <!-- TAB 2: MANAGE NOTICES -->
+      <!-- TAB 2: MANAGE NOTICES (CREATE + EDIT + DELETE) -->
       <div id="admin-tab-notices" class="admin-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 h-fit">
-          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Tambah Pengumuman Baru</h3>
-          <form onsubmit="handleCreateNotice(event)" class="space-y-3.5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="notice-form-heading" class="font-display font-bold text-base text-slate-900">Tambah Berita / Pengumuman</h3>
+            <button type="button" id="notice-cancel-edit-btn" onclick="cancelEditNotice()" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800">
+              Batal Edit
+            </button>
+          </div>
+          <form onsubmit="handleSaveNotice(event)" class="space-y-3.5">
+            <input type="hidden" id="notice-edit-id" value="" />
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Pengumuman</label>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Berita / Pengumuman</label>
               <input type="text" id="notice-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="Contoh: Jadwal Masuk Awal Tahun Ajaran" />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
                 <select id="notice-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
-                  <option value="Umum">Umum</option>
+                  <option value="Berita">Berita</option>
+                  <option value="Pengumuman">Pengumuman</option>
                   <option value="PPDB">PPDB</option>
                   <option value="Akademik">Akademik</option>
-                  <option value="Kegiatan">Kegiatan</option>
                 </select>
               </div>
               <div>
@@ -741,29 +693,35 @@
               </div>
             </div>
             <div>
-              <label class="block text-xs font-semibold text-slate-700 mb-1">Isi Pengumuman</label>
-              <textarea id="notice-content" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="Tuliskan detail pengumuman..."></textarea>
+              <label class="block text-xs font-semibold text-slate-700 mb-1">Isi Lengkap</label>
+              <textarea id="notice-content" rows="4" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="Tuliskan detail berita atau pengumuman..."></textarea>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-semibold text-sm">
-              Publikasikan Pengumuman
+            <button type="submit" id="notice-submit-btn" class="w-full py-2.5 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-semibold text-sm">
+              Simpan &amp; Publikasikan
             </button>
           </form>
         </div>
 
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
-          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Daftar Pengumuman Aktif</h3>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Daftar Berita &amp; Pengumuman Tersimpan</h3>
           <div id="admin-notices-list" class="space-y-3"></div>
         </div>
       </div>
 
-      <!-- TAB 3: MANAGE EVENTS -->
+      <!-- TAB 3: MANAGE EVENTS (CREATE + EDIT + DELETE) -->
       <div id="admin-tab-events" class="admin-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 h-fit">
-          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Tambah Agenda Madrasah</h3>
-          <form onsubmit="handleCreateEvent(event)" class="space-y-3.5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="event-form-heading" class="font-display font-bold text-base text-slate-900">Tambah Agenda Kegiatan</h3>
+            <button type="button" id="event-cancel-edit-btn" onclick="cancelEditEvent()" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800">
+              Batal Edit
+            </button>
+          </div>
+          <form onsubmit="handleSaveEvent(event)" class="space-y-3.5">
+            <input type="hidden" id="event-edit-id" value="" />
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Kegiatan</label>
-              <input type="text" id="event-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="Contoh: Pesantren Kilat Ramadhan" />
+              <input type="text" id="event-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="Contoh: Rapat Koordinasi &amp; Pembagian Rapor" />
             </div>
             <div class="grid grid-cols-2 gap-3">
               <div>
@@ -772,7 +730,7 @@
               </div>
               <div>
                 <label class="block text-xs font-semibold text-slate-700 mb-1">Waktu</label>
-                <input type="text" id="event-time" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="07.30 - 11.00 WIB" />
+                <input type="text" id="event-time" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="08.00 - 11.00 WIB" />
               </div>
             </div>
             <div>
@@ -783,23 +741,29 @@
               <label class="block text-xs font-semibold text-slate-700 mb-1">Keterangan Singkat</label>
               <textarea id="event-desc" rows="3" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></textarea>
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-semibold text-sm">
+            <button type="submit" id="event-submit-btn" class="w-full py-2.5 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-semibold text-sm">
               Simpan Agenda
             </button>
           </form>
         </div>
 
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
-          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Daftar Agenda Terjadwal</h3>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Daftar Agenda Tersimpan</h3>
           <div id="admin-events-list" class="space-y-3"></div>
         </div>
       </div>
 
-      <!-- TAB 4: MANAGE TEACHERS -->
+      <!-- TAB 4: MANAGE TEACHERS (CREATE + EDIT + DELETE) -->
       <div id="admin-tab-teachers" class="admin-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 h-fit">
-          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Tambah Data Guru / Staf</h3>
-          <form onsubmit="handleCreateTeacher(event)" class="space-y-3.5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="teacher-form-heading" class="font-display font-bold text-base text-slate-900">Tambah Data Guru / Staf</h3>
+            <button type="button" id="teacher-cancel-edit-btn" onclick="cancelEditTeacher()" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800">
+              Batal Edit
+            </button>
+          </div>
+          <form onsubmit="handleSaveTeacher(event)" class="space-y-3.5">
+            <input type="hidden" id="teacher-edit-id" value="" />
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Lengkap &amp; Gelar</label>
               <input type="text" id="teacher-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="Contoh: Ahmad Fauzi, S.Pd.I" />
@@ -816,26 +780,32 @@
               <label class="block text-xs font-semibold text-slate-700 mb-1">URL Foto Profil (Opsional)</label>
               <input type="url" id="teacher-photo" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="https://..." />
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-semibold text-sm">
+            <button type="submit" id="teacher-submit-btn" class="w-full py-2.5 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-semibold text-sm">
               Simpan Data Guru
             </button>
           </form>
         </div>
 
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
-          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Direktori Guru Terdaftar</h3>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Direktori Guru Tersimpan</h3>
           <div id="admin-teachers-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
       </div>
 
-      <!-- TAB 5: MANAGE GALLERY -->
+      <!-- TAB 5: MANAGE GALLERY (CREATE + EDIT + DELETE) -->
       <div id="admin-tab-gallery" class="admin-tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
         <div class="lg:col-span-5 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80 h-fit">
-          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Tambah Foto Galeri</h3>
-          <form onsubmit="handleCreateGallery(event)" class="space-y-3.5">
+          <div class="flex items-center justify-between mb-4">
+            <h3 id="gallery-form-heading" class="font-display font-bold text-base text-slate-900">Tambah Foto Galeri</h3>
+            <button type="button" id="gallery-cancel-edit-btn" onclick="cancelEditGallery()" class="hidden text-xs font-semibold text-slate-500 hover:text-slate-800">
+              Batal Edit
+            </button>
+          </div>
+          <form onsubmit="handleSaveGallery(event)" class="space-y-3.5">
+            <input type="hidden" id="gallery-edit-id" value="" />
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Judul Dokumentasi</label>
-              <input type="text" id="gallery-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="Contoh: Wisuda Tahfidz Juz 30" />
+              <input type="text" id="gallery-title" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="Contoh: Kegiatan Literasi &amp; Tahfidz" />
             </div>
             <div>
               <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
@@ -850,14 +820,14 @@
               <label class="block text-xs font-semibold text-slate-700 mb-1">URL Gambar</label>
               <input type="url" id="gallery-url" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm" placeholder="https://..." />
             </div>
-            <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-semibold text-sm">
-              Tambahkan ke Galeri
+            <button type="submit" id="gallery-submit-btn" class="w-full py-2.5 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-semibold text-sm">
+              Simpan ke Galeri
             </button>
           </form>
         </div>
 
         <div class="lg:col-span-7 bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
-          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Koleksi Galeri Madrasah</h3>
+          <h3 class="font-display font-bold text-base text-slate-900 mb-4">Koleksi Galeri Tersimpan</h3>
           <div id="admin-gallery-list" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
         </div>
       </div>
@@ -1355,7 +1325,9 @@
       document.getElementById("metric-students").textContent = s.totalStudents;
       document.getElementById("metric-teachers").textContent = s.totalTeachers;
       document.getElementById("metric-growth").textContent = s.focusGrowth;
-      document.getElementById("display-location-badge").textContent = s.address;
+      document.getElementById("topbar-address").textContent = s.address;
+      document.getElementById("topbar-phone").textContent = s.phone;
+      document.getElementById("topbar-email").textContent = s.email;
       document.getElementById("footer-address").textContent = s.address;
       document.getElementById("footer-phone").textContent = s.phone;
       document.getElementById("footer-email").textContent = s.email;
@@ -1372,32 +1344,42 @@
     }
 
     function renderPublicNotices() {
-      const container = document.getElementById("public-notices-list");
+      const newsContainer = document.getElementById("public-notices-list");
+      const annContainer = document.getElementById("public-announcements-list");
+
       if (state.notices.length === 0) {
-        container.innerHTML = `
-          <div class="p-5 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center">
-            <p class="text-xs font-semibold text-slate-600">Belum ada pengumuman terbaru</p>
-            <p class="text-[11px] text-slate-400 mt-1">Informasi resmi madrasah akan tampil di sini.</p>
+        newsContainer.innerHTML = `
+          <div class="p-4 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center">
+            <p class="text-xs font-semibold text-slate-600">Belum ada berita terbaru</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Berita madrasah akan tampil setelah disimpan di panel admin.</p>
+          </div>
+        `;
+        annContainer.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center">
+            <p class="text-xs font-semibold text-slate-600">Belum ada pengumuman</p>
           </div>
         `;
         return;
       }
 
-      container.innerHTML = state.notices.slice(0, 3).map((item) => `
-        <div onclick="window.viewNoticeDetail('${item.id}')" class="p-4 rounded-2xl bg-slate-50 hover:bg-blue-50/70 border border-slate-100 hover:border-blue-200 transition cursor-pointer group">
-          <div class="flex items-center justify-between gap-2 mb-1.5">
-            <span class="px-2.5 py-0.5 rounded-full bg-blue-100 text-brand-royal text-[11px] font-bold">
-              ${escapeHtml(item.category || "Umum")}
-            </span>
-            <span class="text-[11px] text-slate-400">${escapeHtml(item.date || "")}</span>
+      newsContainer.innerHTML = state.notices.slice(0, 3).map((item) => `
+        <div onclick="window.viewNoticeDetail('${item.id}')" class="p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/80 border border-slate-100 transition cursor-pointer">
+          <div class="flex items-center justify-between gap-2 text-[10px] mb-1">
+            <span class="px-2 py-0.5 rounded bg-blue-100 text-brand-primary font-bold">${escapeHtml(item.category || "Berita")}</span>
+            <span class="text-slate-400">${escapeHtml(item.date || "")}</span>
           </div>
-          <div class="flex items-center justify-between gap-2">
-            <h3 class="font-display font-bold text-sm text-slate-900 group-hover:text-brand-royal line-clamp-1">
-              ${escapeHtml(item.title)}
-            </h3>
-            <i class="ph-bold ph-arrow-right text-brand-royal text-xs shrink-0"></i>
+          <h3 class="font-display font-bold text-xs text-slate-900 line-clamp-1">${escapeHtml(item.title)}</h3>
+          <p class="text-[11px] text-slate-500 mt-0.5 line-clamp-2">${escapeHtml(item.content)}</p>
+        </div>
+      `).join("");
+
+      annContainer.innerHTML = state.notices.slice(0, 3).map((item) => `
+        <div onclick="window.viewNoticeDetail('${item.id}')" class="flex items-center justify-between gap-2 p-2 rounded-xl hover:bg-slate-50 border border-slate-100 cursor-pointer">
+          <div class="min-w-0">
+            <span class="block text-[10px] font-bold text-amber-600">${escapeHtml(item.date || "")}</span>
+            <p class="text-xs font-bold text-slate-800 truncate">${escapeHtml(item.title)}</p>
           </div>
-          <p class="text-xs text-slate-500 mt-1 line-clamp-1">${escapeHtml(item.content)}</p>
+          <span class="px-2 py-0.5 rounded bg-blue-50 text-brand-primary text-[10px] font-bold shrink-0">${escapeHtml(item.category || "Info")}</span>
         </div>
       `).join("");
     }
@@ -1413,26 +1395,25 @@
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full p-8 rounded-3xl bg-white border border-dashed border-slate-200 text-center">
-            <i class="ph-duotone ph-users text-3xl text-slate-400 mb-2"></i>
-            <p class="text-sm font-semibold text-slate-700">Data guru belum tersedia</p>
-            <p class="text-xs text-slate-400 mt-1">Admin dapat menambahkan daftar pendidik melalui Dashboard Admin.</p>
+          <div class="col-span-full p-6 rounded-2xl bg-white border border-dashed border-slate-200 text-center">
+            <p class="text-xs font-semibold text-slate-700">Data guru belum tersedia</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan data guru pada tab Direktori Guru di Dashboard Admin.</p>
           </div>
         `;
         return;
       }
 
       grid.innerHTML = filtered.map((t) => `
-        <div class="bg-white rounded-3xl p-5 shadow-card border border-slate-100 text-center hover:-translate-y-1 transition">
+        <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200/80 text-center">
           <img
             src="${escapeHtml(t.photoUrl || "")}"
-            onerror="this.src='https://placehold.co/240x240/1446A0/FFFFFF?text=Guru'"
+            onerror="this.src='https://placehold.co/200x200/1446A0/FFFFFF?text=Guru'"
             alt="${escapeHtml(t.name)}"
-            class="w-20 h-20 rounded-full object-cover mx-auto mb-3.5 ring-4 ring-blue-50"
+            class="w-16 h-16 rounded-full object-cover mx-auto mb-2.5 ring-2 ring-blue-100"
           />
-          <h3 class="font-display font-bold text-sm text-slate-900">${escapeHtml(t.name)}</h3>
-          <p class="text-xs font-semibold text-brand-royal mt-0.5">${escapeHtml(t.role)}</p>
-          <p class="text-[11px] text-slate-500 mt-1">${escapeHtml(t.subject || "Pendidik Madrasah")}</p>
+          <h3 class="font-display font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(t.name)}</h3>
+          <p class="text-[11px] font-semibold text-brand-primary mt-0.5">${escapeHtml(t.role)}</p>
+          <p class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(t.subject || "Pendidik Madrasah")}</p>
         </div>
       `).join("");
     }
@@ -1441,24 +1422,21 @@
       const list = document.getElementById("public-events-list");
       if (state.events.length === 0) {
         list.innerHTML = `
-          <div class="p-6 rounded-3xl bg-white border border-dashed border-slate-200 text-center">
-            <p class="text-xs font-semibold text-slate-600">Belum ada agenda terjadwal</p>
-            <p class="text-[11px] text-slate-400 mt-1">Jadwal kegiatan madrasah akan diperbarui berkala.</p>
+          <div class="p-3 rounded-xl bg-slate-50 border border-dashed border-slate-200 text-center">
+            <p class="text-xs font-semibold text-slate-600">Belum ada agenda kegiatan</p>
           </div>
         `;
         return;
       }
 
-      list.innerHTML = state.events.slice(0, 4).map((ev) => `
-        <div class="bg-white rounded-2xl p-4 shadow-card border border-slate-100 flex items-start gap-3.5">
-          <div class="px-3 py-2 rounded-xl bg-blue-50 text-brand-royal text-center shrink-0 min-w-[68px]">
-            <span class="block font-display font-extrabold text-xs">${escapeHtml(ev.date || "-")}</span>
+      list.innerHTML = state.events.slice(0, 3).map((ev) => `
+        <div class="flex items-start gap-2.5 p-2 rounded-xl bg-slate-50/90 border border-slate-100">
+          <div class="px-2 py-1 rounded-lg bg-brand-primary text-white text-center shrink-0">
+            <span class="block font-display font-extrabold text-[10px] leading-tight">${escapeHtml(ev.date || "-")}</span>
           </div>
-          <div>
-            <h3 class="font-display font-bold text-sm text-slate-900">${escapeHtml(ev.title)}</h3>
-            <p class="text-xs text-slate-500 mt-0.5">
-              <i class="ph-bold ph-clock text-brand-royal"></i> ${escapeHtml(ev.time || "")} &bull; ${escapeHtml(ev.location || "")}
-            </p>
+          <div class="min-w-0">
+            <h3 class="font-display font-bold text-xs text-slate-900 truncate">${escapeHtml(ev.title)}</h3>
+            <p class="text-[10px] text-slate-500 truncate">${escapeHtml(ev.time || "")} &bull; ${escapeHtml(ev.location || "")}</p>
           </div>
         </div>
       `).join("");
@@ -1468,27 +1446,26 @@
       const grid = document.getElementById("public-gallery-grid");
       if (state.gallery.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full p-8 rounded-3xl bg-white border border-dashed border-slate-200 text-center">
-            <i class="ph-duotone ph-images text-3xl text-slate-400 mb-2"></i>
-            <p class="text-xs font-semibold text-slate-600">Galeri foto masih kosong</p>
-            <p class="text-[11px] text-slate-400 mt-1">Dokumentasi kegiatan siswa akan tampil di bagian ini.</p>
+          <div class="p-6 rounded-2xl bg-slate-50 border border-dashed border-slate-200 text-center">
+            <p class="text-xs font-semibold text-slate-600">Belum ada foto galeri</p>
+            <p class="text-[11px] text-slate-400 mt-0.5">Tambahkan foto kegiatan pada tab Galeri Foto di Dashboard Admin.</p>
           </div>
         `;
         return;
       }
 
-      grid.innerHTML = state.gallery.slice(0, 6).map((g) => `
-        <div onclick="window.previewGalleryImage('${escapeHtml(g.imageUrl)}', '${escapeHtml(g.title)}')" class="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-slate-200 cursor-pointer shadow-sm">
+      grid.innerHTML = state.gallery.slice(0, 2).map((g) => `
+        <div onclick="window.previewGalleryImage('${escapeHtml(g.imageUrl)}', '${escapeHtml(g.title)}')" class="group relative rounded-xl overflow-hidden aspect-[16/10] bg-slate-200 cursor-pointer border border-slate-200">
           <img
             src="${escapeHtml(g.imageUrl)}"
-            onerror="this.src='https://placehold.co/600x450/1446A0/FFFFFF?text=Galeri+Madrasah'"
+            onerror="this.src='https://placehold.co/600x360/1446A0/FFFFFF?text=Galeri+Madrasah'"
             alt="${escapeHtml(g.title)}"
             class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
           />
-          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition flex items-end p-3">
+          <div class="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-transparent to-transparent flex items-end p-2.5">
             <div>
-              <span class="text-[10px] font-bold uppercase text-sky-300">${escapeHtml(g.category)}</span>
-              <p class="text-xs font-semibold text-white line-clamp-1">${escapeHtml(g.title)}</p>
+              <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-400 text-slate-950">${escapeHtml(g.category)}</span>
+              <p class="text-xs font-bold text-white line-clamp-1 mt-1">${escapeHtml(g.title)}</p>
             </div>
           </div>
         </div>
@@ -1496,7 +1473,7 @@
     }
 
     // =========================================================================
-    // ADMIN RENDERERS
+    // ADMIN RENDERERS (WITH EDIT & DELETE ACTIONS ON EVERY SAVED ITEM)
     // =========================================================================
     function renderAdminPpdbTable() {
       const tbody = document.getElementById("admin-ppdb-tbody");
@@ -1529,7 +1506,7 @@
             <td class="py-3 px-4 text-xs text-slate-700">${escapeHtml(p.parentName)}<span class="block text-[11px] text-emerald-600 font-medium">${escapeHtml(p.phone)}</span></td>
             <td class="py-3 px-4 text-xs text-slate-600">${escapeHtml(p.previousSchool || "-")}</td>
             <td class="py-3 px-4">${statusBadge}</td>
-            <td class="py-3 px-4 text-right space-x-1">
+            <td class="py-3 px-4 text-right space-x-1 whitespace-nowrap">
               <button onclick="window.updatePpdbStatus('${p.id}', 'accepted')" class="px-2.5 py-1 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 text-xs font-semibold">Terima</button>
               <button onclick="window.updatePpdbStatus('${p.id}', 'rejected')" class="px-2.5 py-1 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-semibold">Cadangan</button>
               <button onclick="window.deleteDocItem('ppdb_registrations', '${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold">Hapus</button>
@@ -1542,7 +1519,7 @@
     function renderAdminNotices() {
       const box = document.getElementById("admin-notices-list");
       box.innerHTML = state.notices.length === 0
-        ? `<p class="text-xs text-slate-400 py-4 text-center">Belum ada pengumuman.</p>`
+        ? `<p class="text-xs text-slate-400 py-4 text-center">Belum ada berita atau pengumuman tersimpan.</p>`
         : state.notices.map((n) => `
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start justify-between gap-3">
             <div>
@@ -1550,7 +1527,10 @@
               <h4 class="font-bold text-sm text-slate-900">${escapeHtml(n.title)}</h4>
               <p class="text-xs text-slate-500 mt-0.5 line-clamp-2">${escapeHtml(n.content)}</p>
             </div>
-            <button onclick="window.deleteDocItem('notices', '${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold shrink-0">Hapus</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="window.startEditNotice('${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-royal text-xs font-semibold">Edit</button>
+              <button onclick="window.deleteDocItem('notices', '${n.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+            </div>
           </div>
         `).join("");
     }
@@ -1558,7 +1538,7 @@
     function renderAdminEvents() {
       const box = document.getElementById("admin-events-list");
       box.innerHTML = state.events.length === 0
-        ? `<p class="text-xs text-slate-400 py-4 text-center">Belum ada agenda.</p>`
+        ? `<p class="text-xs text-slate-400 py-4 text-center">Belum ada agenda tersimpan.</p>`
         : state.events.map((ev) => `
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start justify-between gap-3">
             <div>
@@ -1566,7 +1546,10 @@
               <h4 class="font-bold text-sm text-slate-900">${escapeHtml(ev.title)}</h4>
               <p class="text-xs text-slate-500">${escapeHtml(ev.location)}</p>
             </div>
-            <button onclick="window.deleteDocItem('events', '${ev.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold shrink-0">Hapus</button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button onclick="window.startEditEvent('${ev.id}')" class="px-2.5 py-1.5 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-royal text-xs font-semibold">Edit</button>
+              <button onclick="window.deleteDocItem('events', '${ev.id}')" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+            </div>
           </div>
         `).join("");
     }
@@ -1574,14 +1557,17 @@
     function renderAdminTeachers() {
       const box = document.getElementById("admin-teachers-list");
       box.innerHTML = state.teachers.length === 0
-        ? `<p class="col-span-full text-xs text-slate-400 py-4 text-center">Belum ada data guru.</p>`
+        ? `<p class="col-span-full text-xs text-slate-400 py-4 text-center">Belum ada data guru tersimpan.</p>`
         : state.teachers.map((t) => `
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
-            <div>
-              <h4 class="font-bold text-xs text-slate-900">${escapeHtml(t.name)}</h4>
-              <p class="text-[11px] text-brand-royal">${escapeHtml(t.role)}</p>
+            <div class="min-w-0">
+              <h4 class="font-bold text-xs text-slate-900 truncate">${escapeHtml(t.name)}</h4>
+              <p class="text-[11px] text-brand-royal truncate">${escapeHtml(t.role)}</p>
             </div>
-            <button onclick="window.deleteDocItem('teachers', '${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 text-xs font-semibold">Hapus</button>
+            <div class="flex items-center gap-1 shrink-0">
+              <button onclick="window.startEditTeacher('${t.id}')" class="px-2 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-brand-royal text-xs font-semibold">Edit</button>
+              <button onclick="window.deleteDocItem('teachers', '${t.id}')" class="px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-xs font-semibold">Hapus</button>
+            </div>
           </div>
         `).join("");
     }
@@ -1589,266 +1575,211 @@
     function renderAdminGallery() {
       const box = document.getElementById("admin-gallery-list");
       box.innerHTML = state.gallery.length === 0
-        ? `<p class="col-span-full text-xs text-slate-400 py-4 text-center">Belum ada foto galeri.</p>`
+        ? `<p class="col-span-full text-xs text-slate-400 py-4 text-center">Belum ada foto galeri tersimpan.</p>`
         : state.gallery.map((g) => `
-          <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50">
+          <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 flex flex-col justify-between">
             <img src="${escapeHtml(g.imageUrl)}" onerror="this.src='https://placehold.co/300x200/1446A0/FFFFFF?text=Foto'" class="w-full h-24 object-cover" />
             <div class="p-2 flex items-center justify-between gap-1">
               <span class="text-[11px] font-semibold truncate">${escapeHtml(g.title)}</span>
-              <button onclick="window.deleteDocItem('gallery', '${g.id}')" class="text-rose-600 text-xs font-bold px-1.5">X</button>
+              <div class="flex items-center gap-1 shrink-0">
+                <button onclick="window.startEditGallery('${g.id}')" class="text-brand-royal hover:underline text-[11px] font-bold px-1">Edit</button>
+                <button onclick="window.deleteDocItem('gallery', '${g.id}')" class="text-rose-600 hover:underline text-[11px] font-bold px-1">Hapus</button>
+              </div>
             </div>
           </div>
         `).join("");
     }
 
     // =========================================================================
-    // FORM HANDLERS & CRUD OPERATIONS
+    // FORM HANDLERS, EDIT MODES & CRUD OPERATIONS
     // =========================================================================
-    window.handlePpdbSubmit = async (e) => {
+    // --- Notices Create & Edit ---
+    window.startEditNotice = (id) => {
+      const item = state.notices.find((n) => n.id === id);
+      if (!item) return;
+      document.getElementById("notice-edit-id").value = item.id;
+      document.getElementById("notice-title").value = item.title || "";
+      document.getElementById("notice-category").value = item.category || "Berita";
+      document.getElementById("notice-date").value = item.date || "";
+      document.getElementById("notice-content").value = item.content || "";
+      document.getElementById("notice-form-heading").textContent = "Edit Berita / Pengumuman";
+      document.getElementById("notice-submit-btn").textContent = "Perbarui Data";
+      document.getElementById("notice-cancel-edit-btn").classList.remove("hidden");
+    };
+
+    window.cancelEditNotice = () => {
+      document.getElementById("notice-edit-id").value = "";
+      document.getElementById("notice-title").value = "";
+      document.getElementById("notice-content").value = "";
+      document.getElementById("notice-form-heading").textContent = "Tambah Berita / Pengumuman";
+      document.getElementById("notice-submit-btn").textContent = "Simpan & Publikasikan";
+      document.getElementById("notice-cancel-edit-btn").classList.add("hidden");
+    };
+
+    window.handleSaveNotice = async (e) => {
       e.preventDefault();
-      const btn = document.getElementById("ppdb-submit-btn");
-      btn.disabled = true;
-      btn.textContent = "Mengirim...";
-
-      const randomNum = Math.floor(1000 + Math.random() * 9000);
-      const regNumber = `PPDB-${new Date().getFullYear()}-${randomNum}`;
-
+      const editId = document.getElementById("notice-edit-id").value.trim();
       const payload = {
-        regNumber,
-        studentName: document.getElementById("ppdb-name").value.trim(),
-        nik: document.getElementById("ppdb-nik").value.trim(),
-        gender: document.getElementById("ppdb-gender").value,
-        birthPlace: document.getElementById("ppdb-birthplace").value.trim(),
-        birthDate: document.getElementById("ppdb-birthdate").value,
-        parentName: document.getElementById("ppdb-parent").value.trim(),
-        phone: document.getElementById("ppdb-phone").value.trim(),
-        previousSchool: document.getElementById("ppdb-prevschool").value.trim(),
-        address: document.getElementById("ppdb-address").value.trim(),
-        status: "pending",
-        createdAt: new Date().toISOString()
-      };
-
-      try {
-        if (!db) throw new Error("Koneksi database belum siap.");
-        await addDoc(collection(db, "ppdb_registrations"), payload);
-
-        document.getElementById("ppdb-form").classList.add("hidden");
-        document.getElementById("ppdb-generated-code").textContent = regNumber;
-        document.getElementById("ppdb-success-box").classList.remove("hidden");
-        showToast("Formulir pendaftaran PPDB berhasil dikirim!", "success");
-      } catch (err) {
-        showToast("Gagal mengirim pendaftaran: " + err.message, "error");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Kirim Pendaftaran";
-      }
-    };
-
-    window.handleCheckStatus = async (e) => {
-      e.preventDefault();
-      const queryStr = document.getElementById("status-query-input").value.trim().toUpperCase();
-      const resultBox = document.getElementById("status-result-box");
-      resultBox.classList.remove("hidden");
-      resultBox.innerHTML = `<p class="text-xs text-slate-500 text-center py-3">Memeriksa data pendaftaran...</p>`;
-
-      try {
-        let records = state.ppdb;
-        if (db && state.user) {
-          const snap = await getDocs(collection(db, "ppdb_registrations"));
-          records = snap.docs.map((d) => d.data());
-        }
-
-        const found = records.find(
-          (r) => (r.regNumber || "").toUpperCase() === queryStr || (r.nik || "") === queryStr
-        );
-
-        if (!found) {
-          resultBox.innerHTML = `
-            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-800">
-              Data dengan nomor/NIK <strong>${escapeHtml(queryStr)}</strong> belum ditemukan atau sedang dalam antrean verifikasi panitia. Silakan hubungi WhatsApp panitia PPDB madrasah.
-            </div>
-          `;
-          return;
-        }
-
-        const statusLabel = found.status === "accepted"
-          ? `<span class="text-emerald-700 font-bold">DITERIMA</span>`
-          : found.status === "rejected"
-          ? `<span class="text-rose-700 font-bold">CADANGAN</span>`
-          : `<span class="text-amber-700 font-bold">MENUNGGU VERIFIKASI</span>`;
-
-        resultBox.innerHTML = `
-          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5 text-xs">
-            <div class="flex justify-between">
-              <span class="text-slate-500">No. Registrasi:</span>
-              <span class="font-mono font-bold text-slate-900">${escapeHtml(found.regNumber)}</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-500">Nama Siswa:</span>
-              <span class="font-bold text-slate-900">${escapeHtml(found.studentName)}</span>
-            </div>
-            <div class="flex justify-between">
-              <span class="text-slate-500">Status Seleksi:</span>
-              ${statusLabel}
-            </div>
-          </div>
-        `;
-      } catch (err) {
-        resultBox.innerHTML = `<p class="text-xs text-rose-600">Terjadi kendala saat memeriksa status.</p>`;
-      }
-    };
-
-    window.handleGoogleAdminLogin = async () => {
-      if (!auth) {
-        showToast("Layanan autentikasi belum siap.", "error");
-        return;
-      }
-
-      const btn = document.getElementById("admin-google-btn");
-      btn.disabled = true;
-      btn.classList.add("opacity-70");
-
-      try {
-        const provider = new GoogleAuthProvider();
-        provider.setCustomParameters({
-          login_hint: ALLOWED_ADMIN_EMAIL,
-          prompt: "select_account"
-        });
-
-        const result = await signInWithPopup(auth, provider);
-        const signedInEmail = (result.user.email || "").toLowerCase().trim();
-
-        if (signedInEmail !== ALLOWED_ADMIN_EMAIL) {
-          await signOut(auth);
-          state.user = null;
-          showToast("Akses ditolak! Hanya akun Google administrator resmi yang diizinkan.", "error");
-          return;
-        }
-
-        state.user = result.user;
-        closeModal("modal-admin-login");
-        switchToAdminView();
-        showToast("Selamat datang, Admin (" + result.user.email + ")!", "success");
-      } catch (err) {
-        if (err.code !== "auth/popup-closed-by-user") {
-          showToast("Login Google gagal: " + err.message, "error");
-        }
-      } finally {
-        btn.disabled = false;
-        btn.classList.remove("opacity-70");
-      }
-    };
-
-    window.handleAdminLogout = async () => {
-      if (auth) {
-        await signOut(auth);
-      }
-      state.user = null;
-      switchToPublicView();
-      showToast("Anda telah keluar dari Dashboard Admin.", "info");
-    };
-
-    window.handleCreateNotice = async (e) => {
-      e.preventDefault();
-      const data = {
         title: document.getElementById("notice-title").value.trim(),
         category: document.getElementById("notice-category").value,
         date: document.getElementById("notice-date").value,
         content: document.getElementById("notice-content").value.trim(),
-        createdAt: new Date().toISOString()
+        updatedAt: new Date().toISOString()
       };
-      await saveCollectionItem("notices", data);
-      e.target.reset();
+
+      if (editId) {
+        await updateCollectionItem("notices", editId, payload);
+        cancelEditNotice();
+      } else {
+        payload.createdAt = new Date().toISOString();
+        await saveCollectionItem("notices", payload);
+        e.target.reset();
+      }
     };
 
-    window.handleCreateEvent = async (e) => {
+    // --- Events Create & Edit ---
+    window.startEditEvent = (id) => {
+      const item = state.events.find((ev) => ev.id === id);
+      if (!item) return;
+      document.getElementById("event-edit-id").value = item.id;
+      document.getElementById("event-title").value = item.title || "";
+      document.getElementById("event-date").value = item.date || "";
+      document.getElementById("event-time").value = item.time || "";
+      document.getElementById("event-location").value = item.location || "";
+      document.getElementById("event-desc").value = item.description || "";
+      document.getElementById("event-form-heading").textContent = "Edit Agenda Kegiatan";
+      document.getElementById("event-submit-btn").textContent = "Perbarui Agenda";
+      document.getElementById("event-cancel-edit-btn").classList.remove("hidden");
+    };
+
+    window.cancelEditEvent = () => {
+      document.getElementById("event-edit-id").value = "";
+      document.getElementById("event-title").value = "";
+      document.getElementById("event-time").value = "";
+      document.getElementById("event-location").value = "";
+      document.getElementById("event-desc").value = "";
+      document.getElementById("event-form-heading").textContent = "Tambah Agenda Kegiatan";
+      document.getElementById("event-submit-btn").textContent = "Simpan Agenda";
+      document.getElementById("event-cancel-edit-btn").classList.add("hidden");
+    };
+
+    window.handleSaveEvent = async (e) => {
       e.preventDefault();
-      const data = {
+      const editId = document.getElementById("event-edit-id").value.trim();
+      const payload = {
         title: document.getElementById("event-title").value.trim(),
         date: document.getElementById("event-date").value,
         time: document.getElementById("event-time").value.trim(),
         location: document.getElementById("event-location").value.trim(),
         description: document.getElementById("event-desc").value.trim(),
-        createdAt: new Date().toISOString()
+        updatedAt: new Date().toISOString()
       };
-      await saveCollectionItem("events", data);
-      e.target.reset();
+
+      if (editId) {
+        await updateCollectionItem("events", editId, payload);
+        cancelEditEvent();
+      } else {
+        payload.createdAt = new Date().toISOString();
+        await saveCollectionItem("events", payload);
+        e.target.reset();
+      }
     };
 
-    window.handleCreateTeacher = async (e) => {
+    // --- Teachers Create & Edit ---
+    window.startEditTeacher = (id) => {
+      const item = state.teachers.find((t) => t.id === id);
+      if (!item) return;
+      document.getElementById("teacher-edit-id").value = item.id;
+      document.getElementById("teacher-name").value = item.name || "";
+      document.getElementById("teacher-role").value = item.role || "";
+      document.getElementById("teacher-subject").value = item.subject || "";
+      document.getElementById("teacher-photo").value = item.photoUrl || "";
+      document.getElementById("teacher-form-heading").textContent = "Edit Data Guru / Staf";
+      document.getElementById("teacher-submit-btn").textContent = "Perbarui Data Guru";
+      document.getElementById("teacher-cancel-edit-btn").classList.remove("hidden");
+    };
+
+    window.cancelEditTeacher = () => {
+      document.getElementById("teacher-edit-id").value = "";
+      document.getElementById("teacher-name").value = "";
+      document.getElementById("teacher-role").value = "";
+      document.getElementById("teacher-subject").value = "";
+      document.getElementById("teacher-photo").value = "";
+      document.getElementById("teacher-form-heading").textContent = "Tambah Data Guru / Staf";
+      document.getElementById("teacher-submit-btn").textContent = "Simpan Data Guru";
+      document.getElementById("teacher-cancel-edit-btn").classList.add("hidden");
+    };
+
+    window.handleSaveTeacher = async (e) => {
       e.preventDefault();
-      const data = {
+      const editId = document.getElementById("teacher-edit-id").value.trim();
+      const payload = {
         name: document.getElementById("teacher-name").value.trim(),
         role: document.getElementById("teacher-role").value.trim(),
         subject: document.getElementById("teacher-subject").value.trim(),
         photoUrl: document.getElementById("teacher-photo").value.trim(),
-        createdAt: new Date().toISOString()
+        updatedAt: new Date().toISOString()
       };
-      await saveCollectionItem("teachers", data);
-      e.target.reset();
+
+      if (editId) {
+        await updateCollectionItem("teachers", editId, payload);
+        cancelEditTeacher();
+      } else {
+        payload.createdAt = new Date().toISOString();
+        await saveCollectionItem("teachers", payload);
+        e.target.reset();
+      }
     };
 
-    window.handleCreateGallery = async (e) => {
+    // --- Gallery Create & Edit ---
+    window.startEditGallery = (id) => {
+      const item = state.gallery.find((g) => g.id === id);
+      if (!item) return;
+      document.getElementById("gallery-edit-id").value = item.id;
+      document.getElementById("gallery-title").value = item.title || "";
+      document.getElementById("gallery-category").value = item.category || "Kegiatan Belajar";
+      document.getElementById("gallery-url").value = item.imageUrl || "";
+      document.getElementById("gallery-form-heading").textContent = "Edit Foto Galeri";
+      document.getElementById("gallery-submit-btn").textContent = "Perbarui Galeri";
+      document.getElementById("gallery-cancel-edit-btn").classList.remove("hidden");
+    };
+
+    window.cancelEditGallery = () => {
+      document.getElementById("gallery-edit-id").value = "";
+      document.getElementById("gallery-title").value = "";
+      document.getElementById("gallery-url").value = "";
+      document.getElementById("gallery-form-heading").textContent = "Tambah Foto Galeri";
+      document.getElementById("gallery-submit-btn").textContent = "Simpan ke Galeri";
+      document.getElementById("gallery-cancel-edit-btn").classList.add("hidden");
+    };
+
+    window.handleSaveGallery = async (e) => {
       e.preventDefault();
-      const data = {
+      const editId = document.getElementById("gallery-edit-id").value.trim();
+      const payload = {
         title: document.getElementById("gallery-title").value.trim(),
         category: document.getElementById("gallery-category").value,
         imageUrl: document.getElementById("gallery-url").value.trim(),
-        createdAt: new Date().toISOString()
-      };
-      await saveCollectionItem("gallery", data);
-      e.target.reset();
-    };
-
-    window.handleSaveSettings = async (e) => {
-      e.preventDefault();
-      const updated = {
-        yearsExcellence: document.getElementById("set-years").value.trim(),
-        totalStudents: document.getElementById("set-students").value.trim(),
-        totalTeachers: document.getElementById("set-teachers").value.trim(),
-        focusGrowth: document.getElementById("set-growth").value.trim(),
-        address: document.getElementById("set-address").value.trim(),
-        phone: document.getElementById("set-phone").value.trim(),
-        email: document.getElementById("set-email").value.trim(),
-        videoUrl: document.getElementById("set-video").value.trim()
+        updatedAt: new Date().toISOString()
       };
 
-      try {
-        if (!db) throw new Error("Database tidak tersedia.");
-        await setDoc(doc(db, "school_settings", "profile"), updated, { merge: true });
-        showToast("Profil & statistik madrasah berhasil diperbarui!", "success");
-      } catch (err) {
-        showToast("Gagal menyimpan pengaturan: " + err.message, "error");
+      if (editId) {
+        await updateCollectionItem("gallery", editId, payload);
+        cancelEditGallery();
+      } else {
+        payload.createdAt = new Date().toISOString();
+        await saveCollectionItem("gallery", payload);
+        e.target.reset();
       }
     };
 
-    window.updatePpdbStatus = async (docId, newStatus) => {
+    async function updateCollectionItem(colName, docId, payload) {
       try {
         if (!db) throw new Error("Database tidak tersedia.");
-        await updateDoc(doc(db, "ppdb_registrations", docId), { status: newStatus });
-        showToast("Status pendaftaran PPDB diperbarui.", "success");
+        await updateDoc(doc(db, colName, docId), payload);
+        showToast("Perubahan data berhasil disimpan!", "success");
       } catch (err) {
-        showToast("Gagal memperbarui status: " + err.message, "error");
-      }
-    };
-
-    window.deleteDocItem = async (collectionName, docId) => {
-      try {
-        if (!db) throw new Error("Database tidak tersedia.");
-        await deleteDoc(doc(db, collectionName, docId));
-        showToast("Data berhasil dihapus.", "info");
-      } catch (err) {
-        showToast("Gagal menghapus data: " + err.message, "error");
-      }
-    };
-
-    async function saveCollectionItem(colName, payload) {
-      try {
-        if (!db) throw new Error("Database tidak tersedia.");
-        await addDoc(collection(db, colName), payload);
-        showToast("Data berhasil disimpan!", "success");
-      } catch (err) {
-        showToast("Gagal menyimpan data: " + err.message, "error");
+        showToast("Gagal memperbarui data: " + err.message, "error");
       }
     }
 
