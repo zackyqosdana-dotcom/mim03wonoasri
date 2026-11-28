@@ -677,7 +677,116 @@
           <textarea id="ppdb-address" rows="2" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-royal" placeholder="Desa / Dusun, RT/RW, Kecamatan"></textarea>
         </div>
 
-        <div id="ppdb-result-box" class="hidden p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm"></div>
+        <!-- Berkas & Pas Foto PPDB Online -->
+        <div class="pt-2 border-t border-slate-200 space-y-3">
+          <div>
+            <h4 class="font-display font-bold text-xs sm:text-sm text-brand-navy">
+              Unggah Berkas &amp; Pas Foto Calon Peserta Didik
+            </h4>
+            <p class="text-[11px] text-slate-500">
+              Berkas bertanda (*) wajib diunggah sebelum pendaftaran dapat dikirim.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- 1. Fotokopi Akta Kelahiran (Wajib) -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <label class="block text-xs font-bold text-slate-700">Fotokopi Akta Kelahiran *</label>
+              <input
+                type="file"
+                id="ppdb-akta-file"
+                accept="image/*"
+                onchange="window.handleImageFileSelect(event, 'ppdb-akta-url', 'ppdb-akta-preview')"
+                class="w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:font-semibold file:bg-blue-100 file:text-brand-royal hover:file:bg-blue-200"
+              />
+              <input type="hidden" id="ppdb-akta-url" value="" />
+              <div id="ppdb-akta-preview" class="hidden items-center gap-2 pt-1">
+                <img src="" alt="Preview Akta Kelahiran" class="w-12 h-9 rounded object-cover border border-slate-200 bg-white" />
+                <button type="button" onclick="window.clearUploadedImage('ppdb-akta-url', 'ppdb-akta-file', 'ppdb-akta-preview')" class="text-[11px] font-semibold text-rose-600 hover:underline">
+                  Hapus
+                </button>
+              </div>
+            </div>
+
+            <!-- 2. Fotokopi Kartu Keluarga (KK) (Wajib) -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <label class="block text-xs font-bold text-slate-700">Fotokopi Kartu Keluarga (KK) *</label>
+              <input
+                type="file"
+                id="ppdb-kk-file"
+                accept="image/*"
+                onchange="window.handleImageFileSelect(event, 'ppdb-kk-url', 'ppdb-kk-preview')"
+                class="w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:font-semibold file:bg-blue-100 file:text-brand-royal hover:file:bg-blue-200"
+              />
+              <input type="hidden" id="ppdb-kk-url" value="" />
+              <div id="ppdb-kk-preview" class="hidden items-center gap-2 pt-1">
+                <img src="" alt="Preview Kartu Keluarga" class="w-12 h-9 rounded object-cover border border-slate-200 bg-white" />
+                <button type="button" onclick="window.clearUploadedImage('ppdb-kk-url', 'ppdb-kk-file', 'ppdb-kk-preview')" class="text-[11px] font-semibold text-rose-600 hover:underline">
+                  Hapus
+                </button>
+              </div>
+            </div>
+
+            <!-- 3. Fotokopi KTP Orang Tua / Wali (Wajib) -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <label class="block text-xs font-bold text-slate-700">Fotokopi KTP Orang Tua / Wali *</label>
+              <input
+                type="file"
+                id="ppdb-ktp-file"
+                accept="image/*"
+                onchange="window.handleImageFileSelect(event, 'ppdb-ktp-url', 'ppdb-ktp-preview')"
+                class="w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:font-semibold file:bg-blue-100 file:text-brand-royal hover:file:bg-blue-200"
+              />
+              <input type="hidden" id="ppdb-ktp-url" value="" />
+              <div id="ppdb-ktp-preview" class="hidden items-center gap-2 pt-1">
+                <img src="" alt="Preview KTP Orang Tua / Wali" class="w-12 h-9 rounded object-cover border border-slate-200 bg-white" />
+                <button type="button" onclick="window.clearUploadedImage('ppdb-ktp-url', 'ppdb-ktp-file', 'ppdb-ktp-preview')" class="text-[11px] font-semibold text-rose-600 hover:underline">
+                  Hapus
+                </button>
+              </div>
+            </div>
+
+            <!-- 4. Fotokopi Kartu Identitas Anak (KIA), jika ada -->
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <label class="block text-xs font-bold text-slate-700">Fotokopi KIA (Jika Ada)</label>
+              <input
+                type="file"
+                id="ppdb-kia-file"
+                accept="image/*"
+                onchange="window.handleImageFileSelect(event, 'ppdb-kia-url', 'ppdb-kia-preview')"
+                class="w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:font-semibold file:bg-blue-100 file:text-brand-royal hover:file:bg-blue-200"
+              />
+              <input type="hidden" id="ppdb-kia-url" value="" />
+              <div id="ppdb-kia-preview" class="hidden items-center gap-2 pt-1">
+                <img src="" alt="Preview KIA" class="w-12 h-9 rounded object-cover border border-slate-200 bg-white" />
+                <button type="button" onclick="window.clearUploadedImage('ppdb-kia-url', 'ppdb-kia-file', 'ppdb-kia-preview')" class="text-[11px] font-semibold text-rose-600 hover:underline">
+                  Hapus
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5. Pas Foto Calon Peserta Didik Ukuran 3x4 (Wajib) -->
+          <div class="p-3 rounded-xl bg-blue-50/60 border border-blue-200 space-y-1.5">
+            <label class="block text-xs font-bold text-brand-navy">Pas Foto Calon Peserta Didik Ukuran 3x4 *</label>
+            <input
+              type="file"
+              id="ppdb-pasfoto-file"
+              accept="image/*"
+              onchange="window.handleImageFileSelect(event, 'ppdb-pasfoto-url', 'ppdb-pasfoto-preview')"
+              class="w-full text-[11px] file:mr-2 file:py-1 file:px-2.5 file:rounded-lg file:border-0 file:font-semibold file:bg-blue-100 file:text-brand-royal hover:file:bg-blue-200"
+            />
+            <input type="hidden" id="ppdb-pasfoto-url" value="" />
+            <div id="ppdb-pasfoto-preview" class="hidden items-center gap-2.5 pt-1">
+              <img src="" alt="Preview Pas Foto 3x4" class="w-9 h-12 rounded object-cover border border-slate-200 bg-white" />
+              <button type="button" onclick="window.clearUploadedImage('ppdb-pasfoto-url', 'ppdb-pasfoto-file', 'ppdb-pasfoto-preview')" class="text-[11px] font-semibold text-rose-600 hover:underline">
+                Hapus
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div id="ppdb-result-box" class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm space-y-3"></div>
 
         <div class="flex items-center justify-end gap-2 pt-2">
           <button type="button" onclick="window.closePpdbModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-700 font-semibold text-sm hover:bg-slate-50">
@@ -1092,6 +1201,8 @@
       ppdb: []
     };
 
+    let unsubscribePpdb = null;
+
     function isAuthorizedAdmin(user) {
       return Boolean(
         user &&
@@ -1218,6 +1329,11 @@
 
     window.openPpdbModal = function () {
       const modal = document.getElementById("ppdb-modal");
+      const resultBox = document.getElementById("ppdb-result-box");
+      if (resultBox) {
+        resultBox.classList.add("hidden");
+        resultBox.innerHTML = "";
+      }
       if (modal) {
         modal.classList.remove("hidden");
         modal.classList.add("flex");
@@ -1232,15 +1348,11 @@
       }
     };
 
-    window.openAdminAuthOrDashboard = function () {
-      if (isAuthorizedAdmin(state.user)) {
-        openAdminDashboardModal();
-      } else {
-        const modal = document.getElementById("admin-login-modal");
-        if (modal) {
-          modal.classList.remove("hidden");
-          modal.classList.add("flex");
-        }
+    window.openAdminLoginModal = function () {
+      const modal = document.getElementById("admin-login-modal");
+      if (modal) {
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
       }
     };
 
@@ -1252,16 +1364,15 @@
       }
     };
 
-    function openAdminDashboardModal() {
+    window.openAdminDashboardModal = function () {
+      if (!ensureAdminAuthorized()) return;
+      populateSettingsForm();
       const modal = document.getElementById("admin-dashboard-modal");
-      const emailEl = document.getElementById("admin-user-email");
-      if (emailEl) emailEl.textContent = `Akun: ${state.user?.email || ""}`;
       if (modal) {
         modal.classList.remove("hidden");
         modal.classList.add("flex");
       }
-      renderAdminLists();
-    }
+    };
 
     window.closeAdminDashboardModal = function () {
       const modal = document.getElementById("admin-dashboard-modal");
@@ -1271,37 +1382,31 @@
       }
     };
 
-    window.switchAdminTab = function (tabName) {
-      document.querySelectorAll(".admin-panel").forEach((panel) => {
-        panel.classList.add("hidden");
-      });
-      const activePanel = document.getElementById(`admin-panel-${tabName}`);
-      if (activePanel) activePanel.classList.remove("hidden");
-
-      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
-        if (btn.dataset.adminTab === tabName) {
-          btn.className = "admin-tab-btn px-3.5 py-2 rounded-xl bg-brand-royal text-white font-bold text-xs";
-        } else {
-          btn.className = "admin-tab-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200";
-        }
-      });
+    window.openAdminAuthOrDashboard = function () {
+      if (isAuthorizedAdmin(state.user)) {
+        window.openAdminDashboardModal();
+      } else {
+        window.openAdminLoginModal();
+      }
     };
 
-    // Autentikasi Google Khusus zackyqosdana@gmail.com
     window.handleGoogleAdminLogin = async function () {
       try {
         const result = await signInWithPopup(auth, googleProvider);
-        const signedUser = result.user;
-        if (!isAuthorizedAdmin(signedUser)) {
+        const signedInUser = result.user;
+        if (!isAuthorizedAdmin(signedInUser)) {
           await signOut(auth);
-          showToast(`Email ${signedUser.email} tidak memiliki hak akses admin.`, "error");
+          showToast(
+            `Email ${signedInUser.email || ""} tidak diizinkan. Hanya ${AUTHORIZED_ADMIN_EMAIL}.`,
+            "error"
+          );
           return;
         }
         window.closeAdminLoginModal();
         showToast("Berhasil masuk sebagai Admin Madrasah.", "success");
-        openAdminDashboardModal();
+        window.openAdminDashboardModal();
       } catch (err) {
-        showToast("Gagal login Google: " + (err.message || err.code), "error");
+        showToast(err.message || "Gagal login dengan Google.", "error");
       }
     };
 
@@ -1309,342 +1414,288 @@
       try {
         await signOut(auth);
         window.closeAdminDashboardModal();
-        showToast("Anda telah keluar dari akun admin.", "info");
+        showToast("Anda telah keluar dari sesi admin.", "info");
       } catch (err) {
-        showToast("Gagal logout: " + err.message, "error");
+        showToast(err.message || "Gagal logout.", "error");
       }
     };
 
-    onAuthStateChanged(auth, (user) => {
-      if (user && !isAuthorizedAdmin(user)) {
-        signOut(auth);
-        state.user = null;
-        return;
-      }
-      state.user = user || null;
-      const label = document.getElementById("admin-topbar-label");
-      if (label) {
-        label.textContent = isAuthorizedAdmin(state.user) ? "Dashboard Admin" : "Admin Login";
-      }
-      if (isAuthorizedAdmin(state.user)) {
-        subscribeAdminPpdb();
-        renderAdminLists();
-      } else {
-        state.ppdb = [];
-        renderAdminPpdbList();
-      }
-    });
+    window.switchAdminTab = function (tabName) {
+      document.querySelectorAll(".admin-tab-btn").forEach((btn) => {
+        const active = btn.dataset.adminTab === tabName;
+        btn.className = active
+          ? "admin-tab-btn px-3.5 py-2 rounded-xl bg-brand-royal text-white font-bold text-xs"
+          : "admin-tab-btn px-3.5 py-2 rounded-xl bg-slate-100 text-slate-700 font-bold text-xs hover:bg-slate-200";
+      });
+      document.querySelectorAll(".admin-panel").forEach((panel) => {
+        panel.classList.add("hidden");
+      });
+      const targetPanel = document.getElementById(`admin-panel-${tabName}`);
+      if (targetPanel) targetPanel.classList.remove("hidden");
+    };
 
-    // Terapkan Pengaturan & Foto ke UI Publik
-    function applySettingsToUI() {
-      const s = state.settings;
-      if (document.getElementById("topbar-address")) document.getElementById("topbar-address").textContent = s.address;
-      if (document.getElementById("topbar-phone")) document.getElementById("topbar-phone").textContent = s.phone;
-      if (document.getElementById("topbar-email")) document.getElementById("topbar-email").textContent = s.email;
-      if (document.getElementById("footer-address")) document.getElementById("footer-address").textContent = s.address;
-      if (document.getElementById("footer-phone")) document.getElementById("footer-phone").textContent = s.phone;
-      if (document.getElementById("footer-email")) document.getElementById("footer-email").textContent = s.email;
-      if (document.getElementById("metric-students")) document.getElementById("metric-students").textContent = s.totalStudents;
-      if (document.getElementById("metric-teachers")) document.getElementById("metric-teachers").textContent = s.totalTeachers;
-      if (document.getElementById("metric-years")) document.getElementById("metric-years").textContent = s.yearsExcellence;
-      if (document.getElementById("metric-growth")) document.getElementById("metric-growth").textContent = s.focusGrowth;
+    // Hasilkan gambar Barcode Code-128 & kartu unduhan untuk pendaftar PPDB
+    function generateRegistrationBarcodeDataUrl(regNumber, studentName) {
+      const code128Patterns = [
+        "212222","222122","222221","121223","121322","131222","122213","122312","132212","221213",
+        "221312","231212","112232","122132","122231","113222","123122","123221","223211","221132",
+        "221231","213212","223112","312131","311222","321122","321221","312212","322112","322211",
+        "212123","212321","232121","111323","131123","131321","112313","132113","132311","211313",
+        "231113","231311","112133","112331","132131","113123","113321","133121","313121","211331",
+        "231131","213113","213311","213131","311123","311321","331121","312113","312311","332111",
+        "314111","221411","431111","111224","111422","121124","121421","141122","141221","112214",
+        "112412","122114","122411","142112","142211","241211","221114","413111","241112","134111",
+        "111242","121142","121241","114212","124112","124211","411212","421112","421211","212141",
+        "214121","412121","111143","111341","131141","114113","114311","411113","411311","113141",
+        "114131","311141","411131","211412","211214","211412","2331112"
+      ];
 
-      const logoImg = document.getElementById("school-logo-img");
-      const logoFallback = document.getElementById("school-logo-fallback");
-      if (logoImg && logoFallback) {
-        if (s.logoUrl) {
-          logoImg.src = s.logoUrl;
-          logoImg.classList.remove("hidden");
-          logoFallback.classList.add("hidden");
-        } else {
-          logoImg.removeAttribute("src");
-          logoImg.classList.add("hidden");
-          logoFallback.classList.remove("hidden");
+      const cleanText = String(regNumber || "PPDB-MIM03").toUpperCase().replace(/[^ -~]/g, "");
+      const startCodeB = 104;
+      const stopCode = 106;
+      const codes = [startCodeB];
+      let checksum = startCodeB;
+
+      for (let i = 0; i < cleanText.length; i++) {
+        const val = Math.max(0, Math.min(94, cleanText.charCodeAt(i) - 32));
+        codes.push(val);
+        checksum += val * (i + 1);
+      }
+      codes.push(checksum % 103);
+      codes.push(stopCode);
+
+      let bitStream = "";
+      codes.forEach((codeIdx) => {
+        const pattern = code128Patterns[codeIdx] || code128Patterns[0];
+        for (let i = 0; i < pattern.length; i++) {
+          const width = parseInt(pattern[i], 10);
+          const bit = i % 2 === 0 ? "1" : "0";
+          bitStream += bit.repeat(width);
         }
-      }
+      });
 
-      const heroImg = document.getElementById("hero-banner-img");
-      const heroFallback = document.getElementById("hero-banner-fallback");
-      if (heroImg && heroFallback) {
-        if (s.heroImageUrl) {
-          heroImg.src = s.heroImageUrl;
-          heroImg.classList.remove("hidden");
-          heroFallback.classList.add("hidden");
-        } else {
-          heroImg.removeAttribute("src");
-          heroImg.classList.add("hidden");
-          heroFallback.classList.remove("hidden");
+      const canvas = document.createElement("canvas");
+      const width = 560;
+      const height = 220;
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(8, 8, width - 16, height - 16);
+
+      ctx.fillStyle = "#0b2559";
+      ctx.font = "bold 15px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("BUKTI PENDAFTARAN PPDB — MI MUHAMMADIYAH 03 WONOASRI", width / 2, 34);
+
+      const quietZone = 28;
+      const barAreaWidth = width - quietZone * 2;
+      const moduleWidth = barAreaWidth / Math.max(1, bitStream.length);
+      const barTop = 50;
+      const barHeight = 96;
+
+      ctx.fillStyle = "#0f172a";
+      let x = quietZone;
+      for (let i = 0; i < bitStream.length; i++) {
+        if (bitStream[i] === "1") {
+          ctx.fillRect(x, barTop, Math.ceil(moduleWidth), barHeight);
         }
+        x += moduleWidth;
       }
 
-      const bgImg = document.getElementById("school-bg-img");
-      const bgFallback = document.getElementById("school-bg-fallback");
-      if (bgImg && bgFallback) {
-        if (s.bgImageUrl) {
-          bgImg.src = s.bgImageUrl;
-          bgImg.classList.remove("hidden");
-          bgFallback.classList.add("hidden");
-        } else {
-          bgImg.removeAttribute("src");
-          bgImg.classList.add("hidden");
-          bgFallback.classList.remove("hidden");
-        }
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 18px monospace";
+      ctx.fillText(cleanText, width / 2, 172);
+
+      if (studentName) {
+        ctx.fillStyle = "#475569";
+        ctx.font = "600 13px sans-serif";
+        ctx.fillText(`Calon Siswa: ${studentName}`, width / 2, 196);
       }
 
-      if (document.getElementById("set-address")) document.getElementById("set-address").value = s.address || "";
-      if (document.getElementById("set-phone")) document.getElementById("set-phone").value = s.phone || "";
-      if (document.getElementById("set-email")) document.getElementById("set-email").value = s.email || "";
-      if (document.getElementById("set-students")) document.getElementById("set-students").value = s.totalStudents || "";
-      if (document.getElementById("set-teachers")) document.getElementById("set-teachers").value = s.totalTeachers || "";
-      if (document.getElementById("set-years")) document.getElementById("set-years").value = s.yearsExcellence || "";
-      if (document.getElementById("set-growth")) document.getElementById("set-growth").value = s.focusGrowth || "";
-
-      if (document.getElementById("set-logo-url")) {
-        document.getElementById("set-logo-url").value = s.logoUrl || "";
-        setImagePreview("set-logo-preview", s.logoUrl || "");
-      }
-      if (document.getElementById("set-hero-url")) {
-        document.getElementById("set-hero-url").value = s.heroImageUrl || "";
-        setImagePreview("set-hero-preview", s.heroImageUrl || "");
-      }
-      if (document.getElementById("set-bg-url")) {
-        document.getElementById("set-bg-url").value = s.bgImageUrl || "";
-        setImagePreview("set-bg-preview", s.bgImageUrl || "");
-      }
+      return canvas.toDataURL("image/png");
     }
 
-    window.handleSaveSettings = async function (event) {
+    window.downloadRegistrationBarcode = function (regNumber) {
+      const imgEl = document.getElementById("ppdb-barcode-img");
+      if (!imgEl || !imgEl.src) {
+        showToast("Barcode belum tersedia untuk diunduh.", "error");
+        return;
+      }
+      const link = document.createElement("a");
+      link.href = imgEl.src;
+      link.download = `Barcode-${regNumber || "PPDB-MIM03"}.png`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("Barcode pendaftaran berhasil diunduh.", "success");
+    };
+
+    // Pendaftaran PPDB Publik
+    window.handlePpdbSubmit = async function (event) {
       event.preventDefault();
-      if (!ensureAdminAuthorized()) return;
+      const submitBtn = document.getElementById("ppdb-submit-btn");
+      const resultBox = document.getElementById("ppdb-result-box");
+
+      const aktaUrl = document.getElementById("ppdb-akta-url").value.trim();
+      const kkUrl = document.getElementById("ppdb-kk-url").value.trim();
+      const ktpUrl = document.getElementById("ppdb-ktp-url").value.trim();
+      const kiaUrl = document.getElementById("ppdb-kia-url").value.trim();
+      const pasfotoUrl = document.getElementById("ppdb-pasfoto-url").value.trim();
+
+      if (!aktaUrl || !kkUrl || !ktpUrl || !pasfotoUrl) {
+        showToast(
+          "Wajib upload Fotokopi Akta Kelahiran, KK, KTP Orang Tua/Wali, dan Pas Foto 3x4.",
+          "error"
+        );
+        return;
+      }
+
+      const regNumber = `PPDB-MIM03-${Math.floor(100000 + Math.random() * 900000)}`;
+      const data = {
+        regNumber,
+        studentName: document.getElementById("ppdb-student-name").value.trim(),
+        nik: document.getElementById("ppdb-nik").value.trim(),
+        gender: document.getElementById("ppdb-gender").value,
+        parentName: document.getElementById("ppdb-parent-name").value.trim(),
+        phone: document.getElementById("ppdb-phone").value.trim(),
+        previousSchool: document.getElementById("ppdb-prev-school").value.trim(),
+        address: document.getElementById("ppdb-address").value.trim(),
+        aktaUrl,
+        kkUrl,
+        ktpUrl,
+        kiaUrl,
+        pasfotoUrl,
+        status: "pending",
+        createdAt: serverTimestamp()
+      };
+
       try {
-        const updatedSettings = {
-          address: document.getElementById("set-address")?.value.trim() || state.settings.address,
-          phone: document.getElementById("set-phone")?.value.trim() || state.settings.phone,
-          email: document.getElementById("set-email")?.value.trim() || state.settings.email,
-          totalStudents: document.getElementById("set-students")?.value.trim() || state.settings.totalStudents,
-          totalTeachers: document.getElementById("set-teachers")?.value.trim() || state.settings.totalTeachers,
-          yearsExcellence: document.getElementById("set-years")?.value.trim() || state.settings.yearsExcellence,
-          focusGrowth: document.getElementById("set-growth")?.value.trim() || state.settings.focusGrowth,
-          logoUrl: document.getElementById("set-logo-url")?.value || "",
-          heroImageUrl: document.getElementById("set-hero-url")?.value || "",
-          bgImageUrl: document.getElementById("set-bg-url")?.value || ""
-        };
-        await setDoc(doc(db, "school_settings", "profile"), updatedSettings, { merge: true });
-        state.settings = { ...state.settings, ...updatedSettings };
-        applySettingsToUI();
-        showToast("Pengaturan & foto madrasah berhasil disimpan.", "success");
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = "Mengirim...";
+        }
+        await addDoc(collection(db, "ppdb_registrations"), data);
+        const studentNameVal = data.studentName;
+        const barcodeDataUrl = generateRegistrationBarcodeDataUrl(regNumber, studentNameVal);
+
+        document.getElementById("ppdb-form").reset();
+        window.clearUploadedImage("ppdb-akta-url", "ppdb-akta-file", "ppdb-akta-preview");
+        window.clearUploadedImage("ppdb-kk-url", "ppdb-kk-file", "ppdb-kk-preview");
+        window.clearUploadedImage("ppdb-ktp-url", "ppdb-ktp-file", "ppdb-ktp-preview");
+        window.clearUploadedImage("ppdb-kia-url", "ppdb-kia-file", "ppdb-kia-preview");
+        window.clearUploadedImage("ppdb-pasfoto-url", "ppdb-pasfoto-file", "ppdb-pasfoto-preview");
+
+        if (resultBox) {
+          resultBox.innerHTML = `
+            <p>Pendaftaran &amp; berkas berhasil dikirim! Simpan Nomor Registrasi Anda: <strong>${escapeHtml(regNumber)}</strong>.</p>
+            <div class="bg-white rounded-xl p-3 border border-emerald-200 flex flex-col items-center gap-2.5">
+              <img id="ppdb-barcode-img" src="${barcodeDataUrl}" alt="Barcode Pendaftaran ${escapeHtml(regNumber)}" class="w-full max-w-xs h-auto rounded-lg" />
+              <button
+                type="button"
+                onclick="window.downloadRegistrationBarcode('${escapeHtml(regNumber)}')"
+                class="w-full sm:w-auto px-4 py-2 rounded-xl bg-brand-royal hover:bg-blue-700 text-white font-bold text-xs shadow-xs transition"
+              >
+                Unduh Barcode Pendaftaran (PNG)
+              </button>
+            </div>
+          `;
+          resultBox.classList.remove("hidden");
+        }
+        showToast("Pendaftaran PPDB berhasil dikirim.", "success");
       } catch (err) {
-        showToast("Gagal menyimpan pengaturan: " + err.message, "error");
+        showToast(err.message || "Gagal mengirim pendaftaran PPDB.", "error");
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = "Kirim Pendaftaran";
+        }
       }
     };
 
-    // Render Konten Publik
-    function renderNoticesAndNews() {
-      const newsContainer = document.getElementById("news-list-container");
-      const noticesContainer = document.getElementById("notices-list-container");
-      if (!newsContainer || !noticesContainer) return;
-
-      const newsItems = state.notices.filter((item) => item.category === "Berita");
-      const noticeItems = state.notices.filter((item) => item.category !== "Berita");
-
-      if (!newsItems.length) {
-        newsContainer.innerHTML = `<p class="text-xs sm:text-sm text-slate-400 py-8 text-center">Belum ada berita terbaru yang dipublikasikan.</p>`;
-      } else {
-        newsContainer.innerHTML = newsItems
-          .slice(0, 4)
-          .map(
-            (item) => `
-          <article class="p-3.5 rounded-xl bg-slate-50/90 hover:bg-blue-50/60 border border-slate-200/70 transition">
-            <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 mb-1">
-              <span class="px-2 py-0.5 rounded-md bg-blue-100 text-brand-royal font-bold">${escapeHtml(item.category)}</span>
-              <span>${escapeHtml(item.date || "")}</span>
-            </div>
-            <h3 class="font-display font-bold text-sm text-slate-900">${escapeHtml(item.title)}</h3>
-            <p class="text-xs text-slate-600 mt-1 line-clamp-2">${escapeHtml(item.content)}</p>
-          </article>
-        `
-          )
-          .join("");
-      }
-
-      if (!noticeItems.length) {
-        noticesContainer.innerHTML = `<p class="text-xs sm:text-sm text-slate-400 py-8 text-center">Belum ada pengumuman aktif.</p>`;
-      } else {
-        noticesContainer.innerHTML = noticeItems
-          .slice(0, 5)
-          .map(
-            (item) => `
-          <div class="p-3 rounded-xl bg-amber-50/50 border border-amber-200/70">
-            <div class="flex items-center justify-between gap-2 text-[11px] text-amber-800 font-semibold mb-0.5">
-              <span>${escapeHtml(item.category || "Pengumuman")}</span>
-              <span>${escapeHtml(item.date || "")}</span>
-            </div>
-            <p class="font-display font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(item.title)}</p>
-            <p class="text-xs text-slate-600 mt-0.5 line-clamp-2">${escapeHtml(item.content)}</p>
-          </div>
-        `
-          )
-          .join("");
-      }
-    }
-
-    function renderEvents() {
-      const container = document.getElementById("events-list-container");
-      if (!container) return;
-      if (!state.events.length) {
-        container.innerHTML = `<p class="text-xs sm:text-sm text-slate-400 py-8 text-center">Belum ada agenda kegiatan terdekat.</p>`;
-        return;
-      }
-      container.innerHTML = state.events
-        .slice(0, 5)
-        .map((ev) => {
-          const parts = (ev.date || "").split("-");
-          const day = parts[2] || "--";
-          const monthNames = ["JAN", "FEB", "MAR", "APR", "MEI", "JUN", "JUL", "AGU", "SEP", "OKT", "NOV", "DES"];
-          const monthIdx = parseInt(parts[1], 10) - 1;
-          const month = monthNames[monthIdx] || "BLN";
-          return `
-          <div class="flex items-start gap-3 p-3 rounded-xl bg-emerald-50/50 border border-emerald-200/70">
-            <div class="w-11 h-12 rounded-xl bg-emerald-600 text-white flex flex-col items-center justify-center shrink-0">
-              <span class="font-display font-extrabold text-sm leading-none">${escapeHtml(day)}</span>
-              <span class="text-[10px] font-bold tracking-wider mt-0.5">${escapeHtml(month)}</span>
-            </div>
-            <div class="min-w-0">
-              <p class="font-display font-bold text-xs sm:text-sm text-slate-900 truncate">${escapeHtml(ev.title)}</p>
-              <p class="text-[11px] font-semibold text-emerald-700">${escapeHtml(ev.time || "")}</p>
-              <p class="text-xs text-slate-600 mt-0.5 line-clamp-2">${escapeHtml(ev.description || "")}</p>
-            </div>
-          </div>
-        `;
-        })
-        .join("");
-    }
-
-    function renderTeachers() {
-      const container = document.getElementById("teachers-grid-container");
-      if (!container) return;
-      if (!state.teachers.length) {
-        container.innerHTML = `<p class="text-sm text-slate-400 py-6 text-center col-span-full">Data guru &amp; tenaga pendidik belum tersedia.</p>`;
-        return;
-      }
-      container.innerHTML = state.teachers
-        .map((t) => {
-          const initial = (t.name || "G").trim().charAt(0).toUpperCase();
-          return `
-          <div class="rounded-2xl border border-slate-200/80 bg-slate-50/60 p-4 flex flex-col items-center text-center">
-            <div class="w-20 h-20 rounded-full overflow-hidden bg-blue-100 text-brand-royal flex items-center justify-center font-display font-extrabold text-2xl mb-3 border-2 border-white shadow-sm">
-              ${
-                t.photoUrl
-                  ? `<img src="${escapeHtml(t.photoUrl)}" alt="${escapeHtml(t.name)}" class="w-full h-full object-cover" />`
-                  : `<span>${escapeHtml(initial)}</span>`
-              }
-            </div>
-            <h3 class="font-display font-bold text-sm text-slate-900">${escapeHtml(t.name)}</h3>
-            <p class="text-xs font-semibold text-brand-royal mt-0.5">${escapeHtml(t.role || "")}</p>
-            <p class="text-xs text-slate-500 mt-1">${escapeHtml(t.subject || "")}</p>
-          </div>
-        `;
-        })
-        .join("");
-    }
-
-    function renderGallery() {
-      const container = document.getElementById("gallery-grid-container");
-      if (!container) return;
-      if (!state.gallery.length) {
-        container.innerHTML = `<p class="text-sm text-slate-400 py-6 text-center col-span-full">Belum ada foto kegiatan di galeri.</p>`;
-        return;
-      }
-      container.innerHTML = state.gallery
-        .map(
-          (item) => `
-        <figure class="rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-50 shadow-xs group">
-          <div class="aspect-[4/3] overflow-hidden bg-slate-200">
-            ${
-              item.imageUrl
-                ? `<img src="${escapeHtml(item.imageUrl)}" alt="${escapeHtml(item.title)}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />`
-                : `<div class="w-full h-full flex items-center justify-center text-xs text-slate-400">Tanpa Foto</div>`
-            }
-          </div>
-          <figcaption class="p-3">
-            <span class="inline-block px-2 py-0.5 rounded-md bg-blue-100 text-brand-royal text-[10px] font-bold mb-1">
-              ${escapeHtml(item.category || "Kegiatan")}
-            </span>
-            <p class="font-display font-bold text-xs sm:text-sm text-slate-900 truncate">${escapeHtml(item.title)}</p>
-          </figcaption>
-        </figure>
-      `
-        )
-        .join("");
-    }
-
-    // Form Edit & Reset di Panel Admin
+    // Reset & Edit Form Koleksi Admin
     window.resetFormState = function (colName) {
-      const idInput = document.getElementById(`${colName}-edit-id`);
-      const titleEl = document.getElementById(`${colName}-form-title`);
-      const btnEl = document.getElementById(`${colName}-submit-btn`);
-      if (idInput) idInput.value = "";
-      if (titleEl) titleEl.textContent = titleEl.textContent.replace(/^Edit\s+/i, "Tambah ");
-      if (btnEl) btnEl.textContent = btnEl.textContent.replace(/^Update\s+/i, "Simpan ");
+      const editIdEl = document.getElementById(`${colName}-edit-id`);
+      if (editIdEl) editIdEl.value = "";
 
       if (colName === "notices") {
+        document.getElementById("notices-form-title").textContent = "Tambah Berita / Pengumuman";
         document.getElementById("notices-title").value = "";
         document.getElementById("notices-category").value = "Berita";
         document.getElementById("notices-date").value = "";
         document.getElementById("notices-content").value = "";
+        document.getElementById("notices-submit-btn").textContent = "Simpan Data";
       } else if (colName === "events") {
+        document.getElementById("events-form-title").textContent = "Tambah Agenda Kegiatan";
         document.getElementById("events-title").value = "";
         document.getElementById("events-date").value = "";
         document.getElementById("events-time").value = "";
         document.getElementById("events-description").value = "";
+        document.getElementById("events-submit-btn").textContent = "Simpan Agenda";
       } else if (colName === "teachers") {
+        document.getElementById("teachers-form-title").textContent = "Tambah Data Guru / Staf";
         document.getElementById("teachers-name").value = "";
         document.getElementById("teachers-role").value = "";
         document.getElementById("teachers-subject").value = "";
         window.clearUploadedImage("teachers-photo-url", "teachers-photo-file", "teachers-photo-preview");
+        document.getElementById("teachers-submit-btn").textContent = "Simpan Guru";
       } else if (colName === "gallery") {
+        document.getElementById("gallery-form-title").textContent = "Tambah Foto Galeri Kegiatan";
         document.getElementById("gallery-title").value = "";
         document.getElementById("gallery-category").value = "";
         window.clearUploadedImage("gallery-image-url", "gallery-image-file", "gallery-image-preview");
+        document.getElementById("gallery-submit-btn").textContent = "Simpan Foto Galeri";
       }
     };
 
-    window.startEditItem = function (colName, itemId) {
+    window.startEditItem = function (colName, id) {
       if (!ensureAdminAuthorized()) return;
       const list = state[colName] || [];
-      const item = list.find((d) => d.id === itemId);
-      if (!item) return;
+      const item = list.find((entry) => entry.id === id);
+      if (!item) {
+        showToast("Data tidak ditemukan.", "error");
+        return;
+      }
 
       document.getElementById(`${colName}-edit-id`).value = item.id;
-      const titleEl = document.getElementById(`${colName}-form-title`);
-      const btnEl = document.getElementById(`${colName}-submit-btn`);
-      if (titleEl) titleEl.textContent = titleEl.textContent.replace(/^Tambah\s+/i, "Edit ");
-      if (btnEl) btnEl.textContent = "Update Data";
 
       if (colName === "notices") {
+        document.getElementById("notices-form-title").textContent = "Edit Berita / Pengumuman";
         document.getElementById("notices-title").value = item.title || "";
         document.getElementById("notices-category").value = item.category || "Berita";
         document.getElementById("notices-date").value = item.date || "";
         document.getElementById("notices-content").value = item.content || "";
+        document.getElementById("notices-submit-btn").textContent = "Perbarui Data";
       } else if (colName === "events") {
+        document.getElementById("events-form-title").textContent = "Edit Agenda Kegiatan";
         document.getElementById("events-title").value = item.title || "";
         document.getElementById("events-date").value = item.date || "";
         document.getElementById("events-time").value = item.time || "";
         document.getElementById("events-description").value = item.description || "";
+        document.getElementById("events-submit-btn").textContent = "Perbarui Agenda";
       } else if (colName === "teachers") {
+        document.getElementById("teachers-form-title").textContent = "Edit Data Guru / Staf";
         document.getElementById("teachers-name").value = item.name || "";
         document.getElementById("teachers-role").value = item.role || "";
         document.getElementById("teachers-subject").value = item.subject || "";
         document.getElementById("teachers-photo-url").value = item.photoUrl || "";
         setImagePreview("teachers-photo-preview", item.photoUrl || "");
+        document.getElementById("teachers-submit-btn").textContent = "Perbarui Guru";
       } else if (colName === "gallery") {
+        document.getElementById("gallery-form-title").textContent = "Edit Foto Galeri Kegiatan";
         document.getElementById("gallery-title").value = item.title || "";
         document.getElementById("gallery-category").value = item.category || "";
         document.getElementById("gallery-image-url").value = item.imageUrl || "";
         setImagePreview("gallery-image-preview", item.imageUrl || "");
+        document.getElementById("gallery-submit-btn").textContent = "Perbarui Foto Galeri";
       }
 
-      document.getElementById(`admin-panel-${colName}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast("Mode edit aktif. Silakan ubah lalu simpan.", "info");
     };
 
     window.saveCollectionItem = async function (event, colName) {
@@ -1654,41 +1705,41 @@
       const editId = document.getElementById(`${colName}-edit-id`)?.value || "";
       let payload = {};
 
-      try {
-        if (colName === "notices") {
-          payload = {
-            title: document.getElementById("notices-title").value.trim(),
-            category: document.getElementById("notices-category").value,
-            date: document.getElementById("notices-date").value,
-            content: document.getElementById("notices-content").value.trim()
-          };
-        } else if (colName === "events") {
-          payload = {
-            title: document.getElementById("events-title").value.trim(),
-            date: document.getElementById("events-date").value,
-            time: document.getElementById("events-time").value.trim(),
-            description: document.getElementById("events-description").value.trim()
-          };
-        } else if (colName === "teachers") {
-          payload = {
-            name: document.getElementById("teachers-name").value.trim(),
-            role: document.getElementById("teachers-role").value.trim(),
-            subject: document.getElementById("teachers-subject").value.trim(),
-            photoUrl: document.getElementById("teachers-photo-url").value || ""
-          };
-        } else if (colName === "gallery") {
-          const imageUrl = document.getElementById("gallery-image-url").value || "";
-          if (!imageUrl) {
-            showToast("Silakan pilih dan upload foto kegiatan terlebih dahulu.", "error");
-            return;
-          }
-          payload = {
-            title: document.getElementById("gallery-title").value.trim(),
-            category: document.getElementById("gallery-category").value.trim(),
-            imageUrl
-          };
+      if (colName === "notices") {
+        payload = {
+          title: document.getElementById("notices-title").value.trim(),
+          category: document.getElementById("notices-category").value,
+          date: document.getElementById("notices-date").value,
+          content: document.getElementById("notices-content").value.trim()
+        };
+      } else if (colName === "events") {
+        payload = {
+          title: document.getElementById("events-title").value.trim(),
+          date: document.getElementById("events-date").value,
+          time: document.getElementById("events-time").value.trim(),
+          description: document.getElementById("events-description").value.trim()
+        };
+      } else if (colName === "teachers") {
+        payload = {
+          name: document.getElementById("teachers-name").value.trim(),
+          role: document.getElementById("teachers-role").value.trim(),
+          subject: document.getElementById("teachers-subject").value.trim(),
+          photoUrl: document.getElementById("teachers-photo-url").value.trim()
+        };
+      } else if (colName === "gallery") {
+        const imageUrl = document.getElementById("gallery-image-url").value.trim();
+        if (!imageUrl) {
+          showToast("Silakan upload foto kegiatan terlebih dahulu.", "error");
+          return;
         }
+        payload = {
+          title: document.getElementById("gallery-title").value.trim(),
+          category: document.getElementById("gallery-category").value.trim(),
+          imageUrl
+        };
+      }
 
+      try {
         if (editId) {
           await updateDoc(doc(db, colName, editId), {
             ...payload,
@@ -1702,306 +1753,520 @@
           });
           showToast("Data berhasil disimpan.", "success");
         }
-
         window.resetFormState(colName);
       } catch (err) {
-        showToast("Gagal menyimpan data: " + err.message, "error");
+        showToast(err.message || "Gagal menyimpan data.", "error");
       }
     };
 
-    window.deleteDocItem = async function (colName, docId) {
+    window.deleteDocItem = async function (colName, id) {
       if (!ensureAdminAuthorized()) return;
       try {
-        await deleteDoc(doc(db, colName, docId));
+        await deleteDoc(doc(db, colName, id));
         showToast("Data berhasil dihapus.", "success");
       } catch (err) {
-        showToast("Gagal menghapus data: " + err.message, "error");
+        showToast(err.message || "Gagal menghapus data.", "error");
       }
     };
 
-    function renderAdminLists() {
-      const noticesEl = document.getElementById("admin-notices-list");
-      if (noticesEl) {
-        noticesEl.innerHTML = state.notices.length
-          ? state.notices
-              .map(
-                (n) => `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-white border border-slate-200">
-              <div class="min-w-0">
-                <p class="font-bold text-xs sm:text-sm text-slate-900 truncate">${escapeHtml(n.title)}</p>
-                <p class="text-[11px] text-slate-500">${escapeHtml(n.category)} • ${escapeHtml(n.date || "")}</p>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="window.startEditItem('notices', '${escapeHtml(n.id)}')" class="px-3 py-1.5 rounded-lg bg-blue-50 text-brand-royal font-bold text-xs hover:bg-blue-100">Edit</button>
-                <button type="button" onclick="window.deleteDocItem('notices', '${escapeHtml(n.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-bold text-xs hover:bg-rose-100">Hapus</button>
-              </div>
-            </div>
-          `
-              )
-              .join("")
-          : `<p class="text-xs text-slate-400 text-center py-3">Belum ada data berita/pengumuman.</p>`;
-      }
-
-      const eventsEl = document.getElementById("admin-events-list");
-      if (eventsEl) {
-        eventsEl.innerHTML = state.events.length
-          ? state.events
-              .map(
-                (ev) => `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-white border border-slate-200">
-              <div class="min-w-0">
-                <p class="font-bold text-xs sm:text-sm text-slate-900 truncate">${escapeHtml(ev.title)}</p>
-                <p class="text-[11px] text-slate-500">${escapeHtml(ev.date || "")} • ${escapeHtml(ev.time || "")}</p>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="window.startEditItem('events', '${escapeHtml(ev.id)}')" class="px-3 py-1.5 rounded-lg bg-blue-50 text-brand-royal font-bold text-xs hover:bg-blue-100">Edit</button>
-                <button type="button" onclick="window.deleteDocItem('events', '${escapeHtml(ev.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-bold text-xs hover:bg-rose-100">Hapus</button>
-              </div>
-            </div>
-          `
-              )
-              .join("")
-          : `<p class="text-xs text-slate-400 text-center py-3">Belum ada agenda kegiatan.</p>`;
-      }
-
-      const teachersEl = document.getElementById("admin-teachers-list");
-      if (teachersEl) {
-        teachersEl.innerHTML = state.teachers.length
-          ? state.teachers
-              .map(
-                (t) => `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-white border border-slate-200">
-              <div class="flex items-center gap-3 min-w-0">
-                ${
-                  t.photoUrl
-                    ? `<img src="${escapeHtml(t.photoUrl)}" alt="${escapeHtml(t.name)}" class="w-10 h-10 rounded-full object-cover shrink-0 border border-slate-200" />`
-                    : `<div class="w-10 h-10 rounded-full bg-blue-100 text-brand-royal flex items-center justify-center font-bold text-xs shrink-0">${escapeHtml((t.name || "G").charAt(0))}</div>`
-                }
-                <div class="min-w-0">
-                  <p class="font-bold text-xs sm:text-sm text-slate-900 truncate">${escapeHtml(t.name)}</p>
-                  <p class="text-[11px] text-slate-500 truncate">${escapeHtml(t.role || "")} • ${escapeHtml(t.subject || "")}</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="window.startEditItem('teachers', '${escapeHtml(t.id)}')" class="px-3 py-1.5 rounded-lg bg-blue-50 text-brand-royal font-bold text-xs hover:bg-blue-100">Edit</button>
-                <button type="button" onclick="window.deleteDocItem('teachers', '${escapeHtml(t.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-bold text-xs hover:bg-rose-100">Hapus</button>
-              </div>
-            </div>
-          `
-              )
-              .join("")
-          : `<p class="text-xs text-slate-400 text-center py-3">Belum ada data guru.</p>`;
-      }
-
-      const galleryEl = document.getElementById("admin-gallery-list");
-      if (galleryEl) {
-        galleryEl.innerHTML = state.gallery.length
-          ? state.gallery
-              .map(
-                (g) => `
-            <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-white border border-slate-200">
-              <div class="flex items-center gap-3 min-w-0">
-                ${
-                  g.imageUrl
-                    ? `<img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.title)}" class="w-14 h-10 rounded-lg object-cover shrink-0 border border-slate-200" />`
-                    : ""
-                }
-                <div class="min-w-0">
-                  <p class="font-bold text-xs sm:text-sm text-slate-900 truncate">${escapeHtml(g.title)}</p>
-                  <p class="text-[11px] text-slate-500">${escapeHtml(g.category || "")}</p>
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="window.startEditItem('gallery', '${escapeHtml(g.id)}')" class="px-3 py-1.5 rounded-lg bg-blue-50 text-brand-royal font-bold text-xs hover:bg-blue-100">Edit</button>
-                <button type="button" onclick="window.deleteDocItem('gallery', '${escapeHtml(g.id)}')" class="px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 font-bold text-xs hover:bg-rose-100">Hapus</button>
-              </div>
-            </div>
-          `
-              )
-              .join("")
-          : `<p class="text-xs text-slate-400 text-center py-3">Belum ada foto galeri.</p>`;
-      }
-
-      renderAdminPpdbList();
-    }
-
-    // Pendaftaran PPDB Publik
-    window.handlePpdbSubmit = async function (event) {
-      event.preventDefault();
-      const btn = document.getElementById("ppdb-submit-btn");
-      const resultBox = document.getElementById("ppdb-result-box");
-      if (btn) btn.disabled = true;
-
-      try {
-        const regNumber = "PPDB-MIM03-" + Math.floor(100000 + Math.random() * 900000);
-        const data = {
-          regNumber,
-          studentName: document.getElementById("ppdb-student-name").value.trim(),
-          nik: document.getElementById("ppdb-nik").value.trim(),
-          gender: document.getElementById("ppdb-gender").value,
-          parentName: document.getElementById("ppdb-parent-name").value.trim(),
-          phone: document.getElementById("ppdb-phone").value.trim(),
-          previousSchool: document.getElementById("ppdb-prev-school").value.trim(),
-          address: document.getElementById("ppdb-address").value.trim(),
-          status: "pending",
-          createdAt: serverTimestamp()
-        };
-
-        await addDoc(collection(db, "ppdb_registrations"), data);
-        document.getElementById("ppdb-form").reset();
-        if (resultBox) {
-          resultBox.innerHTML = `Pendaftaran berhasil dikirim! Simpan Nomor Registrasi Anda: <strong>${escapeHtml(regNumber)}</strong>.`;
-          resultBox.classList.remove("hidden");
-        }
-        showToast("Pendaftaran PPDB berhasil dikirim.", "success");
-      } catch (err) {
-        showToast("Gagal mengirim pendaftaran: " + err.message, "error");
-      } finally {
-        if (btn) btn.disabled = false;
-      }
-    };
-
-    let unsubscribePpdb = null;
-    function subscribeAdminPpdb() {
-      if (unsubscribePpdb) unsubscribePpdb();
-      unsubscribePpdb = onSnapshot(
-        collection(db, "ppdb_registrations"),
-        (snapshot) => {
-          state.ppdb = snapshot.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderAdminPpdbList();
-        },
-        () => {}
-      );
-    }
-
-    window.updatePpdbStatus = async function (docId, newStatus) {
+    window.updatePpdbStatus = async function (id, newStatus) {
       if (!ensureAdminAuthorized()) return;
       try {
-        await updateDoc(doc(db, "ppdb_registrations", docId), { status: newStatus });
-        showToast("Status pendaftar PPDB diperbarui.", "success");
+        await updateDoc(doc(db, "ppdb_registrations", id), {
+          status: newStatus,
+          updatedAt: serverTimestamp()
+        });
+        showToast(`Status pendaftar diperbarui menjadi "${newStatus}".`, "success");
       } catch (err) {
-        showToast("Gagal memperbarui status: " + err.message, "error");
+        showToast(err.message || "Gagal memperbarui status PPDB.", "error");
       }
     };
 
-    function renderAdminPpdbList() {
+    function populateSettingsForm() {
+      const s = state.settings;
+      document.getElementById("set-address").value = s.address || "";
+      document.getElementById("set-phone").value = s.phone || "";
+      document.getElementById("set-email").value = s.email || "";
+      document.getElementById("set-students").value = s.totalStudents || "";
+      document.getElementById("set-teachers").value = s.totalTeachers || "";
+      document.getElementById("set-years").value = s.yearsExcellence || "";
+      document.getElementById("set-growth").value = s.focusGrowth || "";
+
+      document.getElementById("set-logo-url").value = s.logoUrl || "";
+      document.getElementById("set-hero-url").value = s.heroImageUrl || "";
+      document.getElementById("set-bg-url").value = s.bgImageUrl || "";
+
+      setImagePreview("set-logo-preview", s.logoUrl || "");
+      setImagePreview("set-hero-preview", s.heroImageUrl || "");
+      setImagePreview("set-bg-preview", s.bgImageUrl || "");
+    }
+
+    window.handleSaveSettings = async function (event) {
+      event.preventDefault();
+      if (!ensureAdminAuthorized()) return;
+
+      const updatedSettings = {
+        address: document.getElementById("set-address").value.trim(),
+        phone: document.getElementById("set-phone").value.trim(),
+        email: document.getElementById("set-email").value.trim(),
+        totalStudents: document.getElementById("set-students").value.trim(),
+        totalTeachers: document.getElementById("set-teachers").value.trim(),
+        yearsExcellence: document.getElementById("set-years").value.trim(),
+        focusGrowth: document.getElementById("set-growth").value.trim(),
+        logoUrl: document.getElementById("set-logo-url").value.trim(),
+        heroImageUrl: document.getElementById("set-hero-url").value.trim(),
+        bgImageUrl: document.getElementById("set-bg-url").value.trim(),
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        await setDoc(doc(db, "school_settings", "profile"), updatedSettings, { merge: true });
+        showToast("Pengaturan & foto madrasah berhasil disimpan.", "success");
+      } catch (err) {
+        showToast(err.message || "Gagal menyimpan pengaturan.", "error");
+      }
+    };
+
+    // Render Tampilan Publik & Admin
+    function renderSettings() {
+      const s = state.settings;
+      document.getElementById("topbar-address").textContent = s.address;
+      document.getElementById("footer-address").textContent = s.address;
+      document.getElementById("topbar-phone").textContent = s.phone;
+      document.getElementById("footer-phone").textContent = s.phone;
+      document.getElementById("topbar-email").textContent = s.email;
+      document.getElementById("footer-email").textContent = s.email;
+
+      document.getElementById("metric-students").textContent = s.totalStudents || "245";
+      document.getElementById("metric-teachers").textContent = s.totalTeachers || "18";
+      document.getElementById("metric-years").textContent = s.yearsExcellence || "35+";
+      document.getElementById("metric-growth").textContent = s.focusGrowth || "100%";
+
+      const logoImg = document.getElementById("school-logo-img");
+      const logoFallback = document.getElementById("school-logo-fallback");
+      if (s.logoUrl) {
+        logoImg.src = s.logoUrl;
+        logoImg.classList.remove("hidden");
+        logoFallback.classList.add("hidden");
+      } else {
+        logoImg.removeAttribute("src");
+        logoImg.classList.add("hidden");
+        logoFallback.classList.remove("hidden");
+      }
+
+      const heroImg = document.getElementById("hero-banner-img");
+      const heroFallback = document.getElementById("hero-banner-fallback");
+      if (s.heroImageUrl) {
+        heroImg.src = s.heroImageUrl;
+        heroImg.classList.remove("hidden");
+        heroFallback.classList.add("hidden");
+      } else {
+        heroImg.removeAttribute("src");
+        heroImg.classList.add("hidden");
+        heroFallback.classList.remove("hidden");
+      }
+
+      const bgImg = document.getElementById("school-bg-img");
+      const bgFallback = document.getElementById("school-bg-fallback");
+      if (s.bgImageUrl) {
+        bgImg.src = s.bgImageUrl;
+        bgImg.classList.remove("hidden");
+        bgFallback.classList.add("hidden");
+      } else {
+        bgImg.removeAttribute("src");
+        bgImg.classList.add("hidden");
+        bgFallback.classList.remove("hidden");
+      }
+    }
+
+    function renderNotices() {
+      const newsContainer = document.getElementById("news-list-container");
+      const noticesContainer = document.getElementById("notices-list-container");
+      const adminList = document.getElementById("admin-notices-list");
+
+      const items = state.notices;
+      const newsItems = items.filter((i) => i.category === "Berita");
+      const noticeItems = items.filter((i) => i.category !== "Berita");
+
+      if (!newsItems.length) {
+        newsContainer.innerHTML = `<p class="text-xs sm:text-sm text-slate-400 py-6 text-center">Belum ada berita terbaru.</p>`;
+      } else {
+        newsContainer.innerHTML = newsItems
+          .slice(0, 4)
+          .map(
+            (item) => `
+          <article class="p-3.5 rounded-xl bg-slate-50/90 border border-slate-200/70 space-y-1">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded-md bg-blue-100 text-brand-royal font-bold">${escapeHtml(item.category)}</span>
+              <span class="text-slate-500 font-medium">${escapeHtml(item.date || "")}</span>
+            </div>
+            <h3 class="font-display font-bold text-sm text-slate-900">${escapeHtml(item.title)}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">${escapeHtml(item.content)}</p>
+          </article>
+        `
+          )
+          .join("");
+      }
+
+      if (!noticeItems.length) {
+        noticesContainer.innerHTML = `<p class="text-xs sm:text-sm text-slate-400 py-6 text-center">Belum ada pengumuman aktif.</p>`;
+      } else {
+        noticesContainer.innerHTML = noticeItems
+          .slice(0, 5)
+          .map(
+            (item) => `
+          <div class="p-3 rounded-xl bg-amber-50/50 border border-amber-200/70 space-y-1">
+            <div class="flex items-center justify-between gap-2 text-[11px]">
+              <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold">${escapeHtml(item.category)}</span>
+              <span class="text-slate-500">${escapeHtml(item.date || "")}</span>
+            </div>
+            <p class="font-bold text-xs sm:text-sm text-slate-900">${escapeHtml(item.title)}</p>
+            <p class="text-xs text-slate-600">${escapeHtml(item.content)}</p>
+          </div>
+        `
+          )
+          .join("");
+      }
+
+      if (!items.length) {
+        adminList.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Belum ada data tersimpan.</p>`;
+      } else {
+        adminList.innerHTML = items
+          .map(
+            (item) => `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div class="min-w-0">
+              <span class="font-bold text-brand-royal">[${escapeHtml(item.category)}]</span>
+              <span class="font-bold text-slate-900 ml-1">${escapeHtml(item.title)}</span>
+              <span class="text-slate-500 ml-2">${escapeHtml(item.date || "")}</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="window.startEditItem('notices', '${item.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold">
+                Edit
+              </button>
+              <button type="button" onclick="window.deleteDocItem('notices', '${item.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">
+                Hapus
+              </button>
+            </div>
+          </div>
+        `
+          )
+          .join("");
+      }
+    }
+
+    function renderEvents() {
+      const container = document.getElementById("events-list-container");
+      const adminList = document.getElementById("admin-events-list");
+      const items = state.events;
+
+      if (!items.length) {
+        container.innerHTML = `<p class="text-xs sm:text-sm text-slate-400 py-6 text-center">Belum ada agenda kegiatan.</p>`;
+        adminList.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Belum ada agenda tersimpan.</p>`;
+        return;
+      }
+
+      container.innerHTML = items
+        .slice(0, 4)
+        .map((ev) => {
+          const day = ev.date ? ev.date.split("-").pop() : "--";
+          const month = ev.date ? ev.date.split("-")[1] || "" : "";
+          return `
+          <div class="flex items-start gap-3 p-3 rounded-xl bg-slate-50 border border-slate-200/70">
+            <div class="w-11 h-11 rounded-xl bg-emerald-600 text-white flex flex-col items-center justify-center shrink-0 leading-none">
+              <span class="font-display font-extrabold text-sm">${escapeHtml(day)}</span>
+              <span class="text-[10px] uppercase opacity-90">${escapeHtml(month)}</span>
+            </div>
+            <div class="min-w-0">
+              <p class="font-bold text-xs sm:text-sm text-slate-900 truncate">${escapeHtml(ev.title)}</p>
+              <p class="text-[11px] text-emerald-700 font-semibold">${escapeHtml(ev.time || "")}</p>
+              <p class="text-xs text-slate-600 mt-0.5">${escapeHtml(ev.description || "")}</p>
+            </div>
+          </div>
+        `;
+        })
+        .join("");
+
+      adminList.innerHTML = items
+        .map(
+          (ev) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div>
+            <span class="font-bold text-slate-900">${escapeHtml(ev.title)}</span>
+            <span class="text-slate-500 ml-2">${escapeHtml(ev.date || "")} • ${escapeHtml(ev.time || "")}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="window.startEditItem('events', '${ev.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold">
+              Edit
+            </button>
+            <button type="button" onclick="window.deleteDocItem('events', '${ev.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    function renderTeachers() {
+      const grid = document.getElementById("teachers-grid-container");
+      const adminList = document.getElementById("admin-teachers-list");
+      const items = state.teachers;
+
+      if (!items.length) {
+        grid.innerHTML = `<p class="text-xs sm:text-sm text-slate-400 py-6 text-center col-span-full">Data guru &amp; tenaga pendidik belum ditambahkan.</p>`;
+        adminList.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Belum ada data guru tersimpan.</p>`;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map(
+          (t) => `
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200/80 flex flex-col items-center text-center">
+          <div class="w-20 h-20 rounded-2xl overflow-hidden bg-blue-100 text-brand-royal flex items-center justify-center font-display font-extrabold text-xl mb-3 border border-blue-200">
+            ${
+              t.photoUrl
+                ? `<img src="${escapeHtml(t.photoUrl)}" alt="${escapeHtml(t.name)}" class="w-full h-full object-cover" />`
+                : `<span>${escapeHtml((t.name || "G").charAt(0).toUpperCase())}</span>`
+            }
+          </div>
+          <h3 class="font-display font-bold text-sm text-slate-900">${escapeHtml(t.name)}</h3>
+          <p class="text-xs font-semibold text-brand-royal mt-0.5">${escapeHtml(t.role)}</p>
+          <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(t.subject)}</p>
+        </div>
+      `
+        )
+        .join("");
+
+      adminList.innerHTML = items
+        .map(
+          (t) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center gap-2.5">
+            ${
+              t.photoUrl
+                ? `<img src="${escapeHtml(t.photoUrl)}" alt="${escapeHtml(t.name)}" class="w-9 h-9 rounded-lg object-cover border border-slate-200" />`
+                : `<span class="w-9 h-9 rounded-lg bg-blue-100 text-brand-royal font-bold flex items-center justify-center">${escapeHtml((t.name || "G").charAt(0))}</span>`
+            }
+            <div>
+              <span class="font-bold text-slate-900">${escapeHtml(t.name)}</span>
+              <span class="text-slate-500 ml-1.5">— ${escapeHtml(t.role)} (${escapeHtml(t.subject)})</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="window.startEditItem('teachers', '${t.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold">
+              Edit
+            </button>
+            <button type="button" onclick="window.deleteDocItem('teachers', '${t.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    function renderGallery() {
+      const grid = document.getElementById("gallery-grid-container");
+      const adminList = document.getElementById("admin-gallery-list");
+      const items = state.gallery;
+
+      if (!items.length) {
+        grid.innerHTML = `<p class="text-xs sm:text-sm text-slate-400 py-6 text-center col-span-full">Foto galeri kegiatan belum tersedia.</p>`;
+        adminList.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">Belum ada foto galeri tersimpan.</p>`;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map(
+          (g) => `
+        <figure class="rounded-2xl overflow-hidden bg-slate-50 border border-slate-200/80 shadow-2xs flex flex-col">
+          <div class="aspect-[4/3] bg-slate-200 overflow-hidden">
+            <img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.title)}" class="w-full h-full object-cover" />
+          </div>
+          <figcaption class="p-3">
+            <span class="inline-block px-2 py-0.5 rounded-md bg-blue-50 text-brand-royal font-bold text-[10px] mb-1">${escapeHtml(g.category || "Kegiatan")}</span>
+            <p class="font-bold text-xs sm:text-sm text-slate-900 line-clamp-2">${escapeHtml(g.title)}</p>
+          </figcaption>
+        </figure>
+      `
+        )
+        .join("");
+
+      adminList.innerHTML = items
+        .map(
+          (g) => `
+        <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+          <div class="flex items-center gap-2.5">
+            <img src="${escapeHtml(g.imageUrl)}" alt="${escapeHtml(g.title)}" class="w-12 h-9 rounded-lg object-cover border border-slate-200" />
+            <div>
+              <span class="font-bold text-slate-900">${escapeHtml(g.title)}</span>
+              <span class="text-slate-500 ml-1.5">[${escapeHtml(g.category || "")}]</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="window.startEditItem('gallery', '${g.id}')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold">
+              Edit
+            </button>
+            <button type="button" onclick="window.deleteDocItem('gallery', '${g.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">
+              Hapus
+            </button>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+    }
+
+    function renderAdminPpdb() {
       const container = document.getElementById("admin-ppdb-list");
-      if (!container) return;
-      if (!state.ppdb.length) {
+      const items = state.ppdb;
+
+      if (!items.length) {
         container.innerHTML = `<p class="text-sm text-slate-400 p-6 text-center">Belum ada data pendaftar PPDB.</p>`;
         return;
       }
+
       container.innerHTML = `
         <table class="w-full text-left border-collapse text-xs">
-          <thead class="bg-slate-100 text-slate-700 font-bold">
-            <tr>
-              <th class="p-3">No. Reg</th>
-              <th class="p-3">Nama Siswa</th>
-              <th class="p-3">Wali / HP</th>
-              <th class="p-3">Status</th>
-              <th class="p-3">Aksi</th>
+          <thead>
+            <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+              <th class="p-3 font-bold">No. Reg</th>
+              <th class="p-3 font-bold">Calon Siswa</th>
+              <th class="p-3 font-bold">Orang Tua &amp; WA</th>
+              <th class="p-3 font-bold">Berkas &amp; Foto</th>
+              <th class="p-3 font-bold">Status</th>
+              <th class="p-3 font-bold">Aksi</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-slate-100">
-            ${state.ppdb
-              .map(
-                (p) => `
-              <tr>
-                <td class="p-3 font-mono font-semibold">${escapeHtml(p.regNumber || "-")}</td>
-                <td class="p-3 font-bold text-slate-900">${escapeHtml(p.studentName || "")}</td>
-                <td class="p-3">${escapeHtml(p.parentName || "")}<br/><span class="text-slate-500">${escapeHtml(p.phone || "")}</span></td>
-                <td class="p-3">
-                  <span class="px-2 py-0.5 rounded-full font-bold ${
-                    p.status === "accepted"
-                      ? "bg-emerald-100 text-emerald-800"
-                      : p.status === "rejected"
-                      ? "bg-rose-100 text-rose-800"
-                      : "bg-amber-100 text-amber-800"
-                  }">${escapeHtml(p.status || "pending")}</span>
-                </td>
-                <td class="p-3 space-x-1 whitespace-nowrap">
-                  <button type="button" onclick="window.updatePpdbStatus('${escapeHtml(p.id)}', 'accepted')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold">Terima</button>
-                  <button type="button" onclick="window.updatePpdbStatus('${escapeHtml(p.id)}', 'rejected')" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold">Tolak</button>
-                  <button type="button" onclick="window.deleteDocItem('ppdb_registrations', '${escapeHtml(p.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-200 text-slate-700 font-bold">Hapus</button>
-                </td>
-              </tr>
-            `
-              )
+            ${items
+              .map((p) => {
+                const berkasLinks = [
+                  p.pasfotoUrl ? `<a href="${escapeHtml(p.pasfotoUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-brand-royal font-semibold">Pas Foto 3x4</a>` : "",
+                  p.aktaUrl ? `<a href="${escapeHtml(p.aktaUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-brand-royal font-semibold">Akta</a>` : "",
+                  p.kkUrl ? `<a href="${escapeHtml(p.kkUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-brand-royal font-semibold">KK</a>` : "",
+                  p.ktpUrl ? `<a href="${escapeHtml(p.ktpUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-brand-royal font-semibold">KTP Ortu</a>` : "",
+                  p.kiaUrl ? `<a href="${escapeHtml(p.kiaUrl)}" target="_blank" rel="noopener noreferrer" class="underline text-emerald-700 font-semibold">KIA</a>` : ""
+                ]
+                  .filter(Boolean)
+                  .join(" • ");
+
+                return `
+                  <tr>
+                    <td class="p-3 font-mono font-bold text-brand-navy whitespace-nowrap">${escapeHtml(p.regNumber || "-")}</td>
+                    <td class="p-3">
+                      <p class="font-bold text-slate-900">${escapeHtml(p.studentName || "")}</p>
+                      <p class="text-slate-500">NIK: ${escapeHtml(p.nik || "")} • ${escapeHtml(p.gender || "")}</p>
+                    </td>
+                    <td class="p-3">
+                      <p class="font-semibold text-slate-800">${escapeHtml(p.parentName || "")}</p>
+                      <p class="text-slate-500">${escapeHtml(p.phone || "")}</p>
+                    </td>
+                    <td class="p-3 space-x-1">${berkasLinks || '<span class="text-slate-400">-</span>'}</td>
+                    <td class="p-3 font-bold uppercase">${escapeHtml(p.status || "pending")}</td>
+                    <td class="p-3 whitespace-nowrap space-x-1">
+                      <button type="button" onclick="window.updatePpdbStatus('${p.id}', 'accepted')" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-800 font-bold">
+                        Terima
+                      </button>
+                      <button type="button" onclick="window.updatePpdbStatus('${p.id}', 'rejected')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold">
+                        Cadangan
+                      </button>
+                      <button type="button" onclick="window.deleteDocItem('ppdb_registrations', '${p.id}')" class="px-2.5 py-1 rounded-lg bg-rose-100 hover:bg-rose-200 text-rose-800 font-bold">
+                        Hapus
+                      </button>
+                    </td>
+                  </tr>
+                `;
+              })
               .join("")}
           </tbody>
         </table>
       `;
     }
 
-    // Sinkronisasi Real-time Koleksi Publik Firestore
-    async function loadInitialSettings() {
-      try {
-        const snap = await getDoc(doc(db, "school_settings", "profile"));
-        if (snap.exists()) {
-          state.settings = { ...state.settings, ...snap.data() };
-        }
-      } catch (_) {}
-      applySettingsToUI();
-    }
-
-    function subscribePublicCollections() {
+    // Listener Realtime Firestore Publik
+    function initPublicListeners() {
       onSnapshot(
-        collection(db, "school_settings"),
+        doc(db, "school_settings", "profile"),
         (snap) => {
-          const profileDoc = snap.docs.find((d) => d.id === "profile");
-          if (profileDoc) {
-            state.settings = { ...state.settings, ...profileDoc.data() };
-            applySettingsToUI();
+          if (snap.exists()) {
+            state.settings = { ...state.settings, ...snap.data() };
           }
+          renderSettings();
         },
-        () => {}
+        () => renderSettings()
       );
 
-      onSnapshot(
-        collection(db, "notices"),
-        (snap) => {
-          state.notices = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderNoticesAndNews();
-          if (isAuthorizedAdmin(state.user)) renderAdminLists();
-        },
-        () => {}
-      );
+      onSnapshot(collection(db, "notices"), (snap) => {
+        state.notices = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderNotices();
+      });
 
-      onSnapshot(
-        collection(db, "events"),
-        (snap) => {
-          state.events = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderEvents();
-          if (isAuthorizedAdmin(state.user)) renderAdminLists();
-        },
-        () => {}
-      );
+      onSnapshot(collection(db, "events"), (snap) => {
+        state.events = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderEvents();
+      });
 
-      onSnapshot(
-        collection(db, "teachers"),
-        (snap) => {
-          state.teachers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderTeachers();
-          if (isAuthorizedAdmin(state.user)) renderAdminLists();
-        },
-        () => {}
-      );
+      onSnapshot(collection(db, "teachers"), (snap) => {
+        state.teachers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderTeachers();
+      });
 
-      onSnapshot(
-        collection(db, "gallery"),
+      onSnapshot(collection(db, "gallery"), (snap) => {
+        state.gallery = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderGallery();
+      });
+    }
+
+    function startAdminPpdbListener() {
+      if (unsubscribePpdb) {
+        unsubscribePpdb();
+        unsubscribePpdb = null;
+      }
+      unsubscribePpdb = onSnapshot(
+        collection(db, "ppdb_registrations"),
         (snap) => {
-          state.gallery = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-          renderGallery();
-          if (isAuthorizedAdmin(state.user)) renderAdminLists();
+          state.ppdb = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderAdminPpdb();
         },
-        () => {}
+        () => {
+          state.ppdb = [];
+          renderAdminPpdb();
+        }
       );
     }
+
+    onAuthStateChanged(auth, async (user) => {
+      const labelEl = document.getElementById("admin-topbar-label");
+      const emailEl = document.getElementById("admin-user-email");
+
+      if (user && !isAuthorizedAdmin(user)) {
+        await signOut(auth);
+        state.user = null;
+        if (labelEl) labelEl.textContent = "Admin Login";
+        return;
+      }
+
+      state.user = user || null;
+      if (isAuthorizedAdmin(state.user)) {
+        if (labelEl) labelEl.textContent = "Dashboard Admin";
+        if (emailEl) emailEl.textContent = `Masuk sebagai: ${state.user.email}`;
+        startAdminPpdbListener();
+      } else {
+        if (labelEl) labelEl.textContent = "Admin Login";
+        if (emailEl) emailEl.textContent = "";
+        if (unsubscribePpdb) {
+          unsubscribePpdb();
+          unsubscribePpdb = null;
+        }
+      }
+    });
 
     document.getElementById("footer-year").textContent = String(new Date().getFullYear());
-    applySettingsToUI();
-    loadInitialSettings();
-    subscribePublicCollections();
+    initPublicListeners();
   </script>
 </body>
 </html>
